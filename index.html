@@ -62,7 +62,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .brand{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none}
 .brand:hover{text-decoration:none}
 .brand .mark{display:block;line-height:0;filter:drop-shadow(0 5px 12px rgba(27,16,53,.22));flex:0 0 auto}
-.brand-txt b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.04em;line-height:1.2}
+.brand-txt b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.022em;line-height:1.2}
 .brand-txt i{display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.11em;color:var(--faint);margin-top:2px;text-transform:uppercase}
 .topnav{display:flex;gap:2px;margin-right:4px}
 .topnav a{font-size:13.5px;font-weight:600;color:var(--ink-2);padding:7px 11px;border-radius:9px}
@@ -87,7 +87,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:center;padding:40px 0 26px}
 .kicker{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;font-size:12px;font-weight:700;color:var(--brand-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;box-shadow:var(--sh-1)}
 .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 0 3px rgba(var(--neon-rgb),.22)}
-.hero h1{margin:0 0 16px;font-size:clamp(29px,4.4vw,46px);line-height:1.14;letter-spacing:-.045em;font-weight:820;word-break:keep-all}
+.hero h1{margin:0 0 16px;font-size:clamp(29px,4.4vw,46px);line-height:1.14;letter-spacing:-.022em;font-weight:800;word-break:keep-all}
 .hero h1 em{font-style:normal;color:var(--brand);box-shadow:inset 0 -.17em 0 rgba(var(--neon-rgb),.5);padding:0 1px}
 .lede{margin:0;font-size:16.5px;line-height:1.72;color:var(--ink-2);max-width:60ch;word-break:keep-all}
 .lede b{color:var(--ink);font-weight:700}
@@ -105,7 +105,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .mock-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mock-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);border-radius:16px;padding:13px 14px}
 .mock-card i{display:block;font-style:normal;font-size:11px;font-weight:750;letter-spacing:.02em;color:rgba(255,255,255,.62);margin-bottom:5px}
-.mock-card b{display:block;font-size:25px;font-weight:820;letter-spacing:-.045em;color:#fff;line-height:1.1}
+.mock-card b{display:block;font-size:25px;font-weight:800;letter-spacing:-.022em;color:#fff;line-height:1.1}
 .mock-card.home b{color:#8ff0cd}
 .mock-card.fac b{color:#d5c8ff}
 .mock-card small{display:block;margin-top:5px;font-size:11px;color:rgba(255,255,255,.46);font-weight:600}
@@ -129,7 +129,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 /* ── panels ── */
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-1);min-width:0}
 .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.panel h2{margin:0;font-size:17px;font-weight:780;letter-spacing:-.035em;display:flex;align-items:center;gap:9px}
+.panel h2{margin:0;font-size:17px;font-weight:760;letter-spacing:-.022em;display:flex;align-items:center;gap:9px}
 .step{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;font-weight:800;flex:0 0 auto}
 .panel .hint{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
 @media (max-width:600px){.panel{padding:17px;border-radius:18px}}
@@ -195,7 +195,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .rblock.fac{border-color:rgba(var(--fac-rgb),.34);box-shadow:0 0 0 1px rgba(var(--fac-rgb),.13) inset,0 22px 44px -34px rgba(var(--fac-rgb),.9)}
 .rblock.home .rh b{background:rgba(var(--home-rgb),.2);color:#8ff0cd}
 .rblock.fac .rh b{background:rgba(var(--fac-rgb),.22);color:#d5c8ff}
-.rbig{font-size:31px;font-weight:830;letter-spacing:-.05em;line-height:1.08;font-variant-numeric:tabular-nums}
+.rbig{font-size:31px;font-weight:800;letter-spacing:-.022em;line-height:1.08;font-variant-numeric:tabular-nums}
 .rblock.home .rbig{color:#9df3d3;text-shadow:0 0 22px rgba(var(--home-rgb),.4)}
 .rblock.fac .rbig{color:#ddd2ff;text-shadow:0 0 22px rgba(var(--fac-rgb),.4)}
 .rbig small{font-size:12px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:0;margin-left:5px}
@@ -230,18 +230,18 @@ td.mut{color:var(--muted)}
 /* sections */
 .sec{padding:8px 0 30px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 14px;flex-wrap:wrap}
-.sec-head h2{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.04em}
+.sec-head h2{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.022em}
 .sec-head p{margin:4px 0 0;font-size:13.5px;color:var(--muted);max-width:62ch;line-height:1.65}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh-1);min-width:0}
-.card h3{margin:0 0 8px;font-size:15px;font-weight:780;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.card h3{margin:0 0 8px;font-size:15px;font-weight:760;letter-spacing:-.022em;display:flex;align-items:center;gap:8px}
 .card h3 .dot2{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 0 3px rgba(var(--neon-rgb),.2)}
 .card p{margin:0;font-size:13.6px;line-height:1.68;color:var(--ink-2)}
 .card ul{margin:8px 0 0;padding-left:18px;font-size:13.4px;line-height:1.7;color:var(--ink-2)}
 .card li+li{margin-top:4px}
 .kv{display:flex;justify-content:space-between;gap:10px;font-size:13.4px;padding:6px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
 .kv:last-of-type{border-bottom:0}
-.kv b{font-weight:780}
+.kv b{font-weight:760}
 
 /* accordion */
 .acc{border:1px solid var(--line);border-radius:14px;background:#fff;padding:0;margin-bottom:9px;overflow:hidden;box-shadow:var(--sh-1)}
@@ -256,10 +256,10 @@ td.mut{color:var(--muted)}
 
 /* footer */
 .foot{border-top:1px solid var(--line);padding:26px 0 34px;margin-top:8px}
-.foot-top{display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap}
+.foot-top{display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap;align-items:flex-start}
 .foot-brand{display:flex;align-items:center;gap:11px}
 .foot-brand p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
-.foot-brand b{font-size:15px;color:var(--ink);letter-spacing:-.03em}
+.foot-brand b{font-size:15px;color:var(--ink);letter-spacing:-.022em}
 .foot-links{display:flex;gap:34px;flex-wrap:wrap}
 .foot-links h4{margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 .foot-links a{display:block;font-size:13px;font-weight:600;color:var(--ink-2);padding:2px 0}
@@ -269,7 +269,7 @@ td.mut{color:var(--muted)}
 .sticky-num{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;gap:10px;padding:10px 14px;background:rgba(19,12,44,.96);color:#fff;border-top:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}
 .sticky-num div{display:flex;flex-direction:column;line-height:1.2}
 .sticky-num span{font-size:10.5px;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:.04em}
-.sticky-num b{font-size:17px;font-weight:830;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sticky-num b{font-size:17px;font-weight:800;letter-spacing:-.022em;font-variant-numeric:tabular-nums}
 .sticky-go{margin-left:auto;background:var(--neon-2);color:#150d31;font-weight:800;font-size:12.5px;border-radius:10px;padding:9px 14px;text-decoration:none}
 .sticky-go:hover{text-decoration:none;background:#fff}
 @media (max-width:960px){.sticky-num{display:flex}body{padding-bottom:58px}}
@@ -307,10 +307,47 @@ td.mut{color:var(--muted)}
   @page{size:A4;margin:14mm 12mm 16mm}
 }
 
+
+/* ── 8종 패밀리 바(라이트) ── */
+.pf-family{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.pf-tool{display:flex;align-items:center;gap:9px;padding:10px;border-radius:13px;background:#fff;
+  border:1px solid var(--line);text-decoration:none;color:var(--ink-2);transition:.16s;min-width:0}
+.pf-tool:hover{border-color:var(--line-2);box-shadow:0 8px 18px rgba(16,32,48,.09);transform:translateY(-2px)}
+.pf-mark{flex:none;display:grid;place-items:center;line-height:0;border-radius:9px;overflow:hidden}
+.pf-txt{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.32}
+.pf-txt b{font-size:12.4px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.pf-txt i{font-style:normal;font-size:10.2px;color:var(--faint);letter-spacing:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-tool.is-here{border-color:var(--brand-3,#2b6b93);background:var(--bg-2);box-shadow:inset 0 0 0 1px rgba(43,107,147,.12)}
+@media (min-width:760px){.pf-family{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:520px){.pf-family{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"요양갈림길","url":"https://stay.pickteller.com/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"장기요양등급별로 집에서 받는 재가급여와 요양원(시설급여) 한 달 본인부담을 비교하는 무료 계산기. 2026년 장기요양 수가 고시 기준.","publisher":{"@type":"Organization","name":"Pickteller 딸깍공방"}}
 </script>
+<!-- pf-typo:start -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style id="pf-typo">
+:root{
+  --pf-sans:"Pretendard Variable",Pretendard,"Inter","Helvetica Neue",Arial,
+    "Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --ui:var(--pf-sans);--disp:var(--pf-sans);
+}
+html{-webkit-text-size-adjust:100%}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility}
+body,button,input,select,textarea{font-family:var(--pf-sans)}
+body{letter-spacing:-.003em;line-height:1.62}
+h1,h2,h3,h4,h5{letter-spacing:-.022em}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
+b,strong{font-weight:650}
+td,th,.num,.amt,.money,output{font-variant-numeric:tabular-nums}
+small,.micro,.cap,.caption{font-size:max(12px,.86em)}
+</style>
+<!-- pf-typo:end -->
 </head>
 <body>
 
@@ -318,16 +355,7 @@ td.mut{color:var(--muted)}
   <div class="wrap topbar-in">
     <a class="brand" href="#top" aria-label="요양갈림길 홈">
       <span class="mark">
-        <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false">
-          <defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2470"/><stop offset="1" stop-color="#150c2e"/></linearGradient></defs>
-          <rect width="40" height="40" rx="12" fill="url(#fg)"/>
-          <rect x=".6" y=".6" width="38.8" height="38.8" rx="11.4" fill="none" stroke="rgba(255,255,255,.16)"/>
-          <path d="M20 31.5V22" stroke="#f2edff" stroke-width="2.1" stroke-linecap="round"/>
-          <path d="M20 22c0-4.6-4.4-5.2-4.4-9.4" stroke="#7de3c0" stroke-width="2.1" stroke-linecap="round" fill="none"/>
-          <path d="M20 22c0-4.6 4.4-5.2 4.4-9.4" stroke="#c9b6ff" stroke-width="2.1" stroke-linecap="round" fill="none"/>
-          <circle cx="15.6" cy="11.4" r="2" fill="#7de3c0"/>
-          <circle cx="24.4" cy="11.4" r="2" fill="#c9b6ff"/>
-        </svg>
+        <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false"><defs><linearGradient id="bmstayhdb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A2470"/><stop offset="1" stop-color="#140B2C"/></linearGradient><linearGradient id="bmstayhdh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmstayhda" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#7DE3C0" stop-opacity=".34"/><stop offset="1" stop-color="#7DE3C0" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmstayhdb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmstayhda)"/><rect width="40" height="40" rx="11.5" fill="url(#bmstayhdh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#B9A6FF" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmstayhdg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#D9CCFF"/><stop offset="1" stop-color="#7DE3C0"/></linearGradient></defs><path d="M20 31.4V22.2" stroke="url(#bmstayhdg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2"/><path d="M20 22.2c0-4.8-4.6-5.6-4.6-9.8" stroke="url(#bmstayhdg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2"/><path d="M20 22.2c0-4.8 4.6-5.6 4.6-9.8" stroke="#7DE3C0" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="15.4" cy="10.6" r="2.1" fill="#D9CCFF"/><path d="M25.6 9.2c-2.5-1.6-3.2-2.9-3.2-3.9a1.7 1.7 0 0 1 3.2-.7 1.7 1.7 0 0 1 3.2.7c0 1-.7 2.3-3.2 3.9z" fill="#D9CCFF"/></svg>
       </span>
       <span class="brand-txt"><b>요양갈림길</b><i>집 vs 요양원 · CARE COST FORK</i></span>
     </a>
@@ -774,17 +802,6 @@ td.mut{color:var(--muted)}
       </div>
       <div class="foot-links">
         <div>
-          <h4>무료 도구</h4>
-          <a href="https://tax.pickteller.com/">환급시계</a>
-          <a href="https://forms.pickteller.com/">서식자판기</a>
-          <a href="https://homeshop.pickteller.com/">진짜총액</a>
-          <a href="https://quote.pickteller.com/">견적방패</a>
-          <a href="https://seller.pickteller.com/">팔면얼마</a>
-          <a href="https://payout.pickteller.com/">정산저울</a>
-          <a href="https://care.pickteller.com/">효도영수증</a>
-          <a href="https://stay.pickteller.com/">요양갈림길</a>
-        </div>
-        <div>
           <h4>상품</h4>
           <a href="https://payhip.com/Pickteller">Payhip</a>
           <a href="https://hjjcreative7.gumroad.com">Gumroad</a>
@@ -792,6 +809,40 @@ td.mut{color:var(--muted)}
         </div>
       </div>
     </div>
+      <nav class="pf-family pf-family--light" aria-label="딸깍공방 무료 도구">
+        <a class="pf-tool" target="_blank" rel="noopener" href="https://tax.pickteller.com/">
+          <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmtaxnavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17324F"/><stop offset="1" stop-color="#081422"/></linearGradient><linearGradient id="bmtaxnavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmtaxnava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#E8B45C" stop-opacity=".34"/><stop offset="1" stop-color="#E8B45C" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmtaxnavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmtaxnava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmtaxnavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#F2C879" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmtaxnavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#F6D79B"/><stop offset="1" stop-color="#E8B45C"/></linearGradient></defs><circle cx="19.2" cy="20.8" r="8.9" stroke="url(#bmtaxnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2"/><path d="M19.2 15.8v5.2l3.7 2.3" stroke="url(#bmtaxnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2"/><circle cx="19.2" cy="9.5" r="1.5" fill="#E8B45C"/><path d="M29.4 9.8l.95 2.35 2.35.95-2.35.95-.95 2.35-.95-2.35-2.35-.95 2.35-.95z" fill="#F6D79B"/></svg></span>
+          <span class="pf-txt"><b>환급시계</b><i>tax.pickteller.com</i></span>
+        </a>
+        <a class="pf-tool" target="_blank" rel="noopener" href="https://forms.pickteller.com/">
+          <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmformsnavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B62F0"/><stop offset="1" stop-color="#0C2368"/></linearGradient><linearGradient id="bmformsnavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmformsnava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#9FC0FF" stop-opacity=".34"/><stop offset="1" stop-color="#9FC0FF" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmformsnavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmformsnava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmformsnavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#8FB4FF" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmformsnavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#EAF1FF"/><stop offset="1" stop-color="#9FC0FF"/></linearGradient></defs><path d="M13.6 8.9h8.6l4.6 4.6v11.1h-13.2z" stroke="url(#bmformsnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><path d="M21.9 9.1v4.7h4.7" stroke="url(#bmformsnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><path d="M16.6 19.2h7.1M16.6 22.9h4.9" stroke="url(#bmformsnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><rect x="10.2" y="28.1" width="19.6" height="2.6" rx="1.3" fill="#9FC0FF" fill-opacity=".9"/><path d="M28.9 12.2v3.1M27.4 13.7h3.1" stroke="#EAF1FF" stroke-width="1.5" stroke-linecap="round" fill="none" stroke-opacity=".6"/></svg></span>
+          <span class="pf-txt"><b>서식자판기</b><i>forms.pickteller.com</i></span>
+        </a>
+        <a class="pf-tool" target="_blank" rel="noopener" href="https://quote.pickteller.com/">
+          <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmquotenavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22384F"/><stop offset="1" stop-color="#0A1826"/></linearGradient><linearGradient id="bmquotenavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmquotenava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#E3B871" stop-opacity=".34"/><stop offset="1" stop-color="#E3B871" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmquotenavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmquotenava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmquotenavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#F0D7A6" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmquotenavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#F7E3B8"/><stop offset="1" stop-color="#E3B871"/></linearGradient></defs><path d="M20 8.6l8.6 3.2v6.4c0 5.5-3.7 9.7-8.6 11.6-4.9-1.9-8.6-6.1-8.6-11.6v-6.4z" stroke="url(#bmquotenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><path d="M17.2 16.9c-2.2.9-3.4 2.6-3.4 5v2.6h3.6v-3.5h-1.7c.1-1.3.6-2.1 1.7-2.6z" fill="#F7E3B8"/><path d="M24.6 16.9c-2.2.9-3.4 2.6-3.4 5v2.6h3.6v-3.5h-1.7c.1-1.3.6-2.1 1.7-2.6z" fill="#E3B871"/></svg></span>
+          <span class="pf-txt"><b>견적방패</b><i>quote.pickteller.com</i></span>
+        </a>
+        <a class="pf-tool" target="_blank" rel="noopener" href="https://payout.pickteller.com/">
+          <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmpayoutnavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12352B"/><stop offset="1" stop-color="#050D0A"/></linearGradient><linearGradient id="bmpayoutnavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmpayoutnava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#3FC98F" stop-opacity=".34"/><stop offset="1" stop-color="#3FC98F" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmpayoutnavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmpayoutnava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmpayoutnavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#4FD79E" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmpayoutnavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#8CF0C6"/><stop offset="1" stop-color="#3FC98F"/></linearGradient></defs><path d="M20 9.8v15.9" stroke="url(#bmpayoutnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><path d="M10.6 13.4h18.8" stroke="url(#bmpayoutnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><path d="M10.6 13.4v2.6M29.4 13.4v2.6" stroke="url(#bmpayoutnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6"/><path d="M7.2 16h6.8a3.4 3.4 0 0 1-6.8 0z" stroke="url(#bmpayoutnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.7"/><path d="M26 16h6.8a3.4 3.4 0 0 1-6.8 0z" stroke="url(#bmpayoutnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.7"/><path d="M14.6 27.4h10.8" stroke="url(#bmpayoutnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><circle cx="20" cy="9.6" r="1.6" fill="#8CF0C6"/></svg></span>
+          <span class="pf-txt"><b>정산저울</b><i>payout.pickteller.com</i></span>
+        </a>
+        <a class="pf-tool" target="_blank" rel="noopener" href="https://seller.pickteller.com/">
+          <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmsellernavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B7E58"/><stop offset="1" stop-color="#07231A"/></linearGradient><linearGradient id="bmsellernavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmsellernava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#C6F26E" stop-opacity=".34"/><stop offset="1" stop-color="#C6F26E" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmsellernavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmsellernava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmsellernavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#C6F26E" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmsellernavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#E9F7DD"/><stop offset="1" stop-color="#C6F26E"/></linearGradient></defs><path d="M20.9 9.4h7.2a2 2 0 0 1 2 2v7.2a2 2 0 0 1-.58 1.41L19.4 30.2a2 2 0 0 1-2.83 0l-6.8-6.8a2 2 0 0 1 0-2.83L20 10a2 2 0 0 1 1.41-.58z" stroke="url(#bmsellernavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2"/><circle cx="25" cy="14.6" r="1.9" fill="#E9F7DD"/><path d="M15.4 25.4l4.4-4.4M15.4 20.9v4.5h4.5" stroke="#C6F26E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+          <span class="pf-txt"><b>팔면얼마</b><i>seller.pickteller.com</i></span>
+        </a>
+        <a class="pf-tool" target="_blank" rel="noopener" href="https://homeshop.pickteller.com/">
+          <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmhomeshopnavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E5C86"/><stop offset="1" stop-color="#08182A"/></linearGradient><linearGradient id="bmhomeshopnavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmhomeshopnava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#5FC8FF" stop-opacity=".34"/><stop offset="1" stop-color="#5FC8FF" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmhomeshopnavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmhomeshopnava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmhomeshopnavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#5FC8FF" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmhomeshopnavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#CFEBFF"/><stop offset="1" stop-color="#5FC8FF"/></linearGradient></defs><path d="M12.4 8.6h15.2v16.6l-2.53-1.7-2.53 1.7-2.53-1.7-2.53 1.7-2.53-1.7-2.53 1.7z" stroke="url(#bmhomeshopnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.9"/><path d="M15.9 14.4h8.2M15.9 18.4h5.4" stroke="url(#bmhomeshopnavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.9"/><circle cx="24.4" cy="24" r="4.9" fill="#5FC8FF" fill-opacity=".16" stroke="#5FC8FF" stroke-width="1.8"/><path d="M28.1 27.8l2.6 2.6" stroke="#5FC8FF" stroke-width="1.8" stroke-linecap="round"/><circle cx="24.4" cy="24" r="1.5" fill="#5FC8FF"/></svg></span>
+          <span class="pf-txt"><b>진짜총액</b><i>homeshop.pickteller.com</i></span>
+        </a>
+        <a class="pf-tool" target="_blank" rel="noopener" href="https://care.pickteller.com/">
+          <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmcarenavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17564F"/><stop offset="1" stop-color="#082A27"/></linearGradient><linearGradient id="bmcarenavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmcarenava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#FFC46B" stop-opacity=".34"/><stop offset="1" stop-color="#FFC46B" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmcarenavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmcarenava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmcarenavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#FFC46B" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmcarenavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#FFE0B0"/><stop offset="1" stop-color="#FFC46B"/></linearGradient></defs><path d="M12.6 8.8h14.8v19.6l-2.47-1.7-2.47 1.7-2.46-1.7-2.47 1.7-2.47-1.7-2.46 1.7z" stroke="url(#bmcarenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.9"/><path d="M20 20.6c-3.1-2-4-3.7-4-4.9a2.1 2.1 0 0 1 4-.8 2.1 2.1 0 0 1 4 .8c0 1.2-.9 2.9-4 4.9z" fill="#FFC46B"/><path d="M16.4 24.6h7.2" stroke="url(#bmcarenavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6" stroke-opacity=".8"/></svg></span>
+          <span class="pf-txt"><b>효도영수증</b><i>care.pickteller.com</i></span>
+        </a>
+        <a class="pf-tool is-here" aria-current="page" href="./">
+          <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bmstaynavb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A2470"/><stop offset="1" stop-color="#140B2C"/></linearGradient><linearGradient id="bmstaynavh" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="bmstaynava" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#7DE3C0" stop-opacity=".34"/><stop offset="1" stop-color="#7DE3C0" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11.5" fill="url(#bmstaynavb)"/><rect width="40" height="40" rx="11.5" fill="url(#bmstaynava)"/><rect width="40" height="40" rx="11.5" fill="url(#bmstaynavh)"/><rect x=".65" y=".65" width="38.7" height="38.7" rx="10.9" fill="none" stroke="#B9A6FF" stroke-opacity=".42" stroke-width="1.1"/><defs><linearGradient id="bmstaynavg" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#D9CCFF"/><stop offset="1" stop-color="#7DE3C0"/></linearGradient></defs><path d="M20 31.4V22.2" stroke="url(#bmstaynavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2"/><path d="M20 22.2c0-4.8-4.6-5.6-4.6-9.8" stroke="url(#bmstaynavg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.2"/><path d="M20 22.2c0-4.8 4.6-5.6 4.6-9.8" stroke="#7DE3C0" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="15.4" cy="10.6" r="2.1" fill="#D9CCFF"/><path d="M25.6 9.2c-2.5-1.6-3.2-2.9-3.2-3.9a1.7 1.7 0 0 1 3.2-.7 1.7 1.7 0 0 1 3.2.7c0 1-.7 2.3-3.2 3.9z" fill="#D9CCFF"/></svg></span>
+          <span class="pf-txt"><b>요양갈림길</b><i>stay.pickteller.com</i></span>
+        </a>
+      </nav>
     <p class="micro">이 페이지는 노인장기요양보험 제도를 안내하는 계산 보조 도구이며, 국민건강보험공단·정부기관의 공식 서비스가 아닙니다. 금액은 2026년 1월 1일 시행 고시 기준 예상치이고, 실제 금액은 공단 급여확인서와 기관 청구서를 기준으로 확인하세요. 입력한 값은 서버로 전송·저장되지 않습니다.</p>
   </footer>
 </main>
