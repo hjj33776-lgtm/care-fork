@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stay.pickteller.com/sitemap.xml

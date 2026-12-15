@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>요양갈림길 — 집에서(재가) vs 요양원(시설) 한 달 본인부담 비교 | 2026 장기요양 수가</title>
+<meta name="description" content="장기요양등급과 본인부담률만 고르면 집에서 받는 재가급여(방문요양·주야간보호·방문목욕)와 요양원 한 달 본인부담을 나란히 계산합니다. 2026년 1월 1일 수가 고시, 월 한도액 추가 산정, 감경 4단계, 식사재료비 등 비급여까지. 무료·회원가입 없음, 입력값은 서버로 전송되지 않습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://stay.pickteller.com/">
+<meta property="og:title" content="요양갈림길 — 집에서? 요양원에서? 한 달 본인부담 비교">
+<meta property="og:description" content="2026년 장기요양 수가 기준. 재가급여와 요양원 본인부담을 같은 등급으로 나란히, 월 한도액 안에서 받을 수 있는 돌봄 시간까지.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stay.pickteller.com/">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#1b1035">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="alternate icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'>  <defs>    <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>      <stop offset='0' stop-color='%233a2470'/>      <stop offset='1' stop-color='%23150c2e'/>    </linearGradient>  </defs>  <rect width='40' height='40' rx='12' fill='url(%23g)'/>  <path d='M20 31.5V22' stroke='%23f2edff' stroke-width='2.2' stroke-linecap='round'/>  <path d='M20 22c0-4.6-4.4-5.2-4.4-9.4' stroke='%237de3c0' stroke-width='2.2' stroke-linecap='round' fill='none'/>  <path d='M20 22c0-4.6 4.4-5.2 4.4-9.4' stroke='%23c9b6ff' stroke-width='2.2' stroke-linecap='round' fill='none'/>  <circle cx='15.6' cy='11.4' r='2.1' fill='%237de3c0'/>  <circle cx='24.4' cy='11.4' r='2.1' fill='%23c9b6ff'/></svg>">
+<style>
+/* 요양갈림길 — 재가(집) vs 시설(요양원) 한 달 본인부담 비교. 외부 리소스 0, 시스템 폰트만. */
+:root{
+  --ink:#141026; --ink-2:#4a4560; --muted:#7b7690; --faint:#9a95ad;
+  --line:#e7e3f0; --line-2:#d7d1e6;
+  --bg:#f6f4fa; --bg-2:#efecf7; --surface:#fff;
+  --brand:#1b1035; --brand-2:#2e1b57; --brand-3:#43287c;
+  --neon:#b49cff; --neon-rgb:180,156,255; --neon-2:#d9ccff;
+  --home:#2fbf8f;   /* 집(재가) */
+  --home-rgb:47,191,143;
+  --fac:#8f7bf0;    /* 시설 */
+  --fac-rgb:143,123,240;
+  --gold:#a2792a; --gold-soft:#fdf7e8;
+  --ok:#0f7350; --ok-bg:#e9f7f0; --warn:#8a5210; --warn-bg:#fdf4e3; --danger:#b0392e; --danger-bg:#fdeceb;
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --sh-1:0 1px 2px rgba(27,16,53,.05), 0 1px 3px rgba(27,16,53,.04);
+  --sh-2:0 20px 44px -26px rgba(27,16,53,.28), 0 2px 8px rgba(27,16,53,.05);
+  --sh-3:0 34px 74px -32px rgba(20,10,45,.46);
+  --ui:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Helvetica Neue",Arial,"Liberation Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1100px 400px at 12% -180px,rgba(var(--neon-rgb),.20) 0%,rgba(246,244,250,0) 68%),
+    radial-gradient(900px 360px at 92% -140px,rgba(var(--home-rgb),.13) 0%,rgba(246,244,250,0) 70%),
+    var(--bg);
+  color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased
+}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid rgba(var(--neon-rgb),.55);outline-offset:2px;border-radius:8px}
+a{color:var(--brand-3);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+@media (max-width:600px){.wrap{width:min(1180px,100% - 26px)}}
+.grow{flex:1}
+.hidden{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.print-only{display:none}
+
+/* ── topbar ── */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);border-bottom:1px solid rgba(231,227,240,.9);backdrop-filter:saturate(180%) blur(14px)}
+.topbar-in{display:flex;align-items:center;gap:10px;padding:11px 0;min-height:62px}
+.brand{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand .mark{display:block;line-height:0;filter:drop-shadow(0 5px 12px rgba(27,16,53,.22));flex:0 0 auto}
+.brand-txt b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.04em;line-height:1.2}
+.brand-txt i{display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.11em;color:var(--faint);margin-top:2px;text-transform:uppercase}
+.topnav{display:flex;gap:2px;margin-right:4px}
+.topnav a{font-size:13.5px;font-weight:600;color:var(--ink-2);padding:7px 11px;border-radius:9px}
+.topnav a:hover{background:var(--bg-2);text-decoration:none;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap;box-shadow:var(--sh-1)}
+.pill svg{color:var(--ok)}
+@media (max-width:1080px){.topnav{display:none}}
+@media (max-width:780px){.pill{display:none}}
+@media (max-width:520px){.brand-txt i{display:none}.brand-txt b{font-size:15.5px}.topbar-in{gap:8px}#btnPrint{padding:7px 10px;font-size:12.5px}}
+
+/* ── buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line-2);background:#fff;color:var(--ink);border-radius:11px;padding:10px 15px;font-size:14px;font-weight:650;text-decoration:none;box-shadow:var(--sh-1);transition:transform .12s ease,border-color .12s,background .12s,box-shadow .12s}
+.btn:hover{border-color:#bcb3d4;box-shadow:0 3px 10px rgba(27,16,53,.09);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,var(--brand-3),var(--brand));border-color:var(--brand);color:#fff;box-shadow:0 8px 20px -10px rgba(46,27,87,.75),0 0 0 1px rgba(var(--neon-rgb),.22) inset}
+.btn.primary:hover{background:linear-gradient(180deg,#4a2d8b,var(--brand-2))}
+.btn.ghost{background:rgba(255,255,255,.72)}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+/* ── hero ── */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:center;padding:40px 0 26px}
+.kicker{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;font-size:12px;font-weight:700;color:var(--brand-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;box-shadow:var(--sh-1)}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 0 3px rgba(var(--neon-rgb),.22)}
+.hero h1{margin:0 0 16px;font-size:clamp(29px,4.4vw,46px);line-height:1.14;letter-spacing:-.045em;font-weight:820;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--brand);box-shadow:inset 0 -.17em 0 rgba(var(--neon-rgb),.5);padding:0 1px}
+.lede{margin:0;font-size:16.5px;line-height:1.72;color:var(--ink-2);max-width:60ch;word-break:keep-all}
+.lede b{color:var(--ink);font-weight:700}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.trust span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink-2);background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.trust svg{color:var(--ok)}
+
+/* hero mockup (다크 카드) */
+.mock{position:relative;border-radius:24px;padding:20px;background:linear-gradient(160deg,#221344,#120b28 58%,#0d0720);border:1px solid rgba(255,255,255,.12);box-shadow:var(--sh-3);overflow:hidden;isolation:isolate}
+.mock::before{content:"";position:absolute;inset:-40% -30% auto auto;width:70%;height:180%;background:radial-gradient(closest-side,rgba(var(--neon-rgb),.42),transparent 72%);filter:blur(6px);animation:neonBreathe 14s ease-in-out infinite;z-index:-1}
+.mock::after{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--neon-rgb),.9),transparent);animation:neonTravel 12s linear infinite}
+.mock-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.mock-top span{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.52)}
+.mock-top b{font-size:11.5px;font-weight:700;color:#0d0720;background:var(--neon-2);border-radius:999px;padding:3px 9px}
+.mock-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mock-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);border-radius:16px;padding:13px 14px}
+.mock-card i{display:block;font-style:normal;font-size:11px;font-weight:750;letter-spacing:.02em;color:rgba(255,255,255,.62);margin-bottom:5px}
+.mock-card b{display:block;font-size:25px;font-weight:820;letter-spacing:-.045em;color:#fff;line-height:1.1}
+.mock-card.home b{color:#8ff0cd}
+.mock-card.fac b{color:#d5c8ff}
+.mock-card small{display:block;margin-top:5px;font-size:11px;color:rgba(255,255,255,.46);font-weight:600}
+.mock-diff{margin-top:11px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.8);background:rgba(var(--neon-rgb),.13);border:1px solid rgba(var(--neon-rgb),.3);border-radius:12px;padding:9px 12px}
+.mock-bars{margin-top:13px;display:grid;gap:7px}
+.mock-bars div{display:grid;grid-template-columns:56px 1fr 46px;align-items:center;gap:8px;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.55)}
+.mock-bars i{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+.mock-bars i b{display:block;height:100%;border-radius:99px}
+.mock-bars .h i b{width:34%;background:linear-gradient(90deg,#2fbf8f,#8ff0cd)}
+.mock-bars .f i b{width:78%;background:linear-gradient(90deg,#8f7bf0,#d5c8ff)}
+@media (max-width:940px){.hero{grid-template-columns:1fr;gap:24px;padding:26px 0 18px}.mock{order:2}}
+@media (max-width:600px){.lede{font-size:15.5px}.mock{padding:16px;border-radius:20px}.mock-card b{font-size:21px}}
+
+/* ── layout ── */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:20px;align-items:start;padding:6px 0 34px}
+@media (max-width:960px){.layout{grid-template-columns:1fr;gap:16px}}
+.col-input{display:flex;flex-direction:column;gap:14px;min-width:0}
+.col-result{position:sticky;top:78px}
+@media (max-width:960px){.col-result{position:static}}
+
+/* ── panels ── */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-1);min-width:0}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.panel h2{margin:0;font-size:17px;font-weight:780;letter-spacing:-.035em;display:flex;align-items:center;gap:9px}
+.step{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;font-weight:800;flex:0 0 auto}
+.panel .hint{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+@media (max-width:600px){.panel{padding:17px;border-radius:18px}}
+
+/* chips */
+.chiprow{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line-2);background:#fff;border-radius:11px;padding:9px 13px;font-size:13.5px;font-weight:700;color:var(--ink-2);line-height:1.25;transition:border-color .12s,background .12s,box-shadow .12s,color .12s;min-height:40px}
+.chip small{display:block;font-size:10.5px;font-weight:650;color:var(--faint);letter-spacing:.01em}
+.chip:hover{border-color:#bcb3d4}
+.chip[aria-pressed="true"]{background:linear-gradient(180deg,#2d1a54,var(--brand));border-color:var(--brand);color:#fff;box-shadow:0 6px 16px -10px rgba(46,27,87,.85),0 0 0 1px rgba(var(--neon-rgb),.4) inset}
+.chip[aria-pressed="true"] small{color:rgba(255,255,255,.62)}
+.sub{font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.sub:first-of-type{margin-top:4px}
+.sub::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* preset */
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 12px}
+.preset{border:1px dashed var(--line-2);background:#fbfaff;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:700;color:var(--brand-2)}
+.preset:hover{border-style:solid;border-color:rgba(var(--neon-rgb),.8);background:#f7f3ff}
+.preset[aria-pressed="true"]{border-style:solid;border-color:var(--brand-2);background:var(--brand-2);color:#fff}
+
+/* rows / inputs */
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 124px 76px 44px;gap:8px;align-items:center}
+.row.wide{grid-template-columns:minmax(0,1fr) minmax(190px,250px)}
+.row.wide.solo{grid-template-columns:minmax(0,1fr) 108px 44px}
+.row label{font-size:13.5px;font-weight:650;color:var(--ink);min-width:0}
+.row label span{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+.row input,.row select{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:9px 10px;font-size:13.5px;font-weight:650;color:var(--ink);font-family:inherit;min-height:40px;font-variant-numeric:tabular-nums}
+.row input:focus,.row select:focus{border-color:var(--brand-3);box-shadow:0 0 0 3px rgba(var(--neon-rgb),.25);outline:none}
+.row .unit{font-size:12px;font-weight:650;color:var(--muted);text-align:center}
+.row-off label,.row-off select,.row-off input{opacity:.55}
+.check{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:12.4px;line-height:1.55;color:var(--ink-2);background:#faf8ff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.check input{margin:3px 0 0;width:16px;height:16px;flex:0 0 auto;accent-color:#2e1b57}
+.check b{color:var(--ink);font-weight:750}
+@media (max-width:520px){
+  .row{grid-template-columns:minmax(0,1fr) 96px 58px 34px;gap:5px}
+  .row.wide{grid-template-columns:minmax(0,1fr) 132px}
+  .row.wide.solo{grid-template-columns:minmax(0,1fr) 74px 30px}
+  .row label{font-size:13px}
+  .row select,.row input{padding:9px 6px;font-size:13px}
+  .row .unit{font-size:11px}
+}
+
+/* note box */
+.note{display:block;font-size:12.2px;line-height:1.62;color:var(--warn);background:var(--warn-bg);border:1px solid #f0dfbe;border-radius:12px;padding:10px 12px;margin-top:12px}
+.note b{font-weight:800}
+.note.ok{color:var(--ok);background:var(--ok-bg);border-color:#caeadd}
+.note.plain{color:var(--ink-2);background:var(--bg-2);border-color:var(--line-2)}
+
+/* ── result card ── */
+.result{position:relative;border-radius:24px;padding:20px;background:linear-gradient(165deg,#241546,#130c2c 56%,#0c0722);border:1px solid rgba(255,255,255,.13);box-shadow:var(--sh-3);color:#fff;overflow:hidden;isolation:isolate}
+.result::before{content:"";position:absolute;inset:-46% -24% auto auto;width:74%;height:180%;background:radial-gradient(closest-side,rgba(var(--neon-rgb),.34),transparent 74%);animation:neonBreathe 13s ease-in-out infinite;z-index:-1}
+.result::after{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--neon-rgb),.85),transparent);animation:neonTravel 11s linear infinite}
+.result h3{margin:0 0 3px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.result .rsum{margin:0 0 14px;font-size:12.5px;color:rgba(255,255,255,.66);font-weight:600}
+.rgrid{display:grid;gap:10px}
+.rblock{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);border-radius:16px;padding:14px}
+.rblock .rh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.rblock .rh i{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:rgba(255,255,255,.6)}
+.rblock .rh b{font-size:11px;font-weight:750;border-radius:999px;padding:2px 8px}
+.rblock.home{border-color:rgba(var(--home-rgb),.34);box-shadow:0 0 0 1px rgba(var(--home-rgb),.13) inset,0 22px 44px -34px rgba(var(--home-rgb),.9)}
+.rblock.fac{border-color:rgba(var(--fac-rgb),.34);box-shadow:0 0 0 1px rgba(var(--fac-rgb),.13) inset,0 22px 44px -34px rgba(var(--fac-rgb),.9)}
+.rblock.home .rh b{background:rgba(var(--home-rgb),.2);color:#8ff0cd}
+.rblock.fac .rh b{background:rgba(var(--fac-rgb),.22);color:#d5c8ff}
+.rbig{font-size:31px;font-weight:830;letter-spacing:-.05em;line-height:1.08;font-variant-numeric:tabular-nums}
+.rblock.home .rbig{color:#9df3d3;text-shadow:0 0 22px rgba(var(--home-rgb),.4)}
+.rblock.fac .rbig{color:#ddd2ff;text-shadow:0 0 22px rgba(var(--fac-rgb),.4)}
+.rbig small{font-size:12px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:0;margin-left:5px}
+.rline{display:flex;justify-content:space-between;gap:10px;font-size:12.4px;color:rgba(255,255,255,.72);padding:3px 0;font-variant-numeric:tabular-nums}
+.rline span:last-child{font-weight:750;color:#fff}
+.rline.sub span:last-child{font-weight:650;color:rgba(255,255,255,.8)}
+.rdiff{margin-top:11px;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:750;background:rgba(var(--neon-rgb),.14);border:1px solid rgba(var(--neon-rgb),.32);border-radius:13px;padding:10px 12px;line-height:1.45}
+.rdiff svg{flex:0 0 auto;color:var(--neon)}
+.gauge{margin-top:11px}
+.gauge-top{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:5px;font-variant-numeric:tabular-nums}
+.gauge-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+.gauge-bar b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2fbf8f,#b49cff);transition:width .3s ease}
+.gauge-bar b.over{background:linear-gradient(90deg,#f0836f,#ff5f45)}
+.ractions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.ractions .btn{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:none}
+.ractions .btn:hover{background:rgba(255,255,255,.16)}
+.rfoot{margin-top:11px;font-size:10.8px;line-height:1.5;color:rgba(255,255,255,.42)}
+
+/* ── tables ── */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:13.2px;min-width:520px}
+th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:120px}
+thead th{background:#faf8ff;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.02em;position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.me{background:rgba(var(--neon-rgb),.1)}
+tbody tr.me td{font-weight:800}
+td.mut{color:var(--muted)}
+.scrollhint{display:none;font-size:11px;color:var(--faint);margin-top:6px}
+@media (max-width:600px){.scrollhint{display:block}}
+
+/* sections */
+.sec{padding:8px 0 30px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.04em}
+.sec-head p{margin:4px 0 0;font-size:13.5px;color:var(--muted);max-width:62ch;line-height:1.65}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh-1);min-width:0}
+.card h3{margin:0 0 8px;font-size:15px;font-weight:780;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.card h3 .dot2{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 0 3px rgba(var(--neon-rgb),.2)}
+.card p{margin:0;font-size:13.6px;line-height:1.68;color:var(--ink-2)}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:13.4px;line-height:1.7;color:var(--ink-2)}
+.card li+li{margin-top:4px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13.4px;padding:6px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.kv:last-of-type{border-bottom:0}
+.kv b{font-weight:780}
+
+/* accordion */
+.acc{border:1px solid var(--line);border-radius:14px;background:#fff;padding:0;margin-bottom:9px;overflow:hidden;box-shadow:var(--sh-1)}
+.acc summary{cursor:pointer;padding:14px 16px;font-size:14.2px;font-weight:730;color:var(--ink);list-style:none;display:flex;align-items:center;gap:9px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"＋";margin-left:auto;color:var(--faint);font-weight:700}
+.acc[open] summary::after{content:"－"}
+.acc > *:not(summary){padding:0 16px 14px;font-size:13.6px;line-height:1.7;color:var(--ink-2);margin:0}
+.acc ul{padding-left:34px!important;margin:0 16px 14px!important}
+.acc li{margin-bottom:6px}
+.src a{word-break:break-all}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:26px 0 34px;margin-top:8px}
+.foot-top{display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:11px}
+.foot-brand p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.foot-brand b{font-size:15px;color:var(--ink);letter-spacing:-.03em}
+.foot-links{display:flex;gap:34px;flex-wrap:wrap}
+.foot-links h4{margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.foot-links a{display:block;font-size:13px;font-weight:600;color:var(--ink-2);padding:2px 0}
+.micro{margin:18px 0 0;font-size:11.6px;line-height:1.65;color:var(--faint);max-width:94ch}
+
+/* sticky mobile number */
+.sticky-num{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;gap:10px;padding:10px 14px;background:rgba(19,12,44,.96);color:#fff;border-top:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}
+.sticky-num div{display:flex;flex-direction:column;line-height:1.2}
+.sticky-num span{font-size:10.5px;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:.04em}
+.sticky-num b{font-size:17px;font-weight:830;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sticky-go{margin-left:auto;background:var(--neon-2);color:#150d31;font-weight:800;font-size:12.5px;border-radius:10px;padding:9px 14px;text-decoration:none}
+.sticky-go:hover{text-decoration:none;background:#fff}
+@media (max-width:960px){.sticky-num{display:flex}body{padding-bottom:58px}}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:74px;transform:translate(-50%,14px);background:rgba(19,12,44,.95);color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:12px;box-shadow:var(--sh-2);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@keyframes neonBreathe{0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes neonTravel{0%{opacity:.35}50%{opacity:.95}100%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ── print ── */
+@media print{
+  body{background:#fff!important;padding:0}
+  .no-print,.sticky-num,.toast{display:none!important}
+  .print-only{display:block}
+  .result{background:#fff!important;color:#000!important;border:1px solid #bbb;box-shadow:none!important}
+  .result::before,.result::after{display:none!important}
+  .rblock{background:#fff!important;border:1px solid #ccc!important;box-shadow:none!important}
+  .rblock .rh i,.result h3,.result .rsum,.rfoot{color:#444!important}
+  .rbig,.rblock.home .rbig,.rblock.fac .rbig{color:#000!important;text-shadow:none!important;font-size:22px}
+  .rline{color:#222!important}
+  .rline span:last-child{color:#000!important}
+  .rdiff{background:#f4f4f4!important;color:#000!important;border:1px solid #ccc!important}
+  .gauge-bar{background:#e5e5e5!important}
+  .gauge-bar b{background:#555!important}
+  .layout{display:block}
+  .col-input{display:none!important}
+  .sec{padding:10px 0}
+  table{min-width:0}
+  .tblwrap{overflow:visible;border:0}
+  a{color:#000!important;text-decoration:none}
+  .print-note{font-size:9.5px;color:#444;border-top:1px solid #bbb;margin-top:10px;padding-top:6px;line-height:1.5}
+  @page{size:A4;margin:14mm 12mm 16mm}
+}
+
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"요양갈림길","url":"https://stay.pickteller.com/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"장기요양등급별로 집에서 받는 재가급여와 요양원(시설급여) 한 달 본인부담을 비교하는 무료 계산기. 2026년 장기요양 수가 고시 기준.","publisher":{"@type":"Organization","name":"Pickteller 딸깍공방"}}
+</script>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="요양갈림길 홈">
+      <span class="mark">
+        <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2470"/><stop offset="1" stop-color="#150c2e"/></linearGradient></defs>
+          <rect width="40" height="40" rx="12" fill="url(#fg)"/>
+          <rect x=".6" y=".6" width="38.8" height="38.8" rx="11.4" fill="none" stroke="rgba(255,255,255,.16)"/>
+          <path d="M20 31.5V22" stroke="#f2edff" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M20 22c0-4.6-4.4-5.2-4.4-9.4" stroke="#7de3c0" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+          <path d="M20 22c0-4.6 4.4-5.2 4.4-9.4" stroke="#c9b6ff" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+          <circle cx="15.6" cy="11.4" r="2" fill="#7de3c0"/>
+          <circle cx="24.4" cy="11.4" r="2" fill="#c9b6ff"/>
+        </svg>
+      </span>
+      <span class="brand-txt"><b>요양갈림길</b><i>집 vs 요양원 · CARE COST FORK</i></span>
+    </a>
+    <span class="grow"></span>
+    <nav class="topnav" aria-label="도구">
+      <a href="#calc">계산기</a><a href="#limits">한도 기준</a><a href="#guide">신청 절차</a>
+    </nav>
+    <span class="pill"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> 2026 수가 고시 기준 · 비공식</span>
+    <button class="btn ghost sm" id="btnPrint" type="button">인쇄 / PDF</button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="hero no-print">
+    <div>
+      <p class="kicker"><span class="dot"></span> 노인장기요양보험 · 재가급여 vs 시설급여</p>
+      <h1>집에서 모실까,<br><em>요양원</em>으로 모실까.</h1>
+      <p class="lede">같은 등급이라도 <b>집에서 받는 돌봄</b>과 <b>요양원 24시간 돌봄</b>은 한 달 본인부담이 크게 벌어집니다. 등급과 자격만 고르면 두 갈래의 <b>2026년 본인부담금</b>과, 그 돈으로 받을 수 있는 <b>돌봄 시간</b>을 한 화면에 놓고 비교합니다.</p>
+      <div class="trust">
+        <span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5 11-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> 보건복지부고시 제2025-247호</span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> 2026-12-15 확인</span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h14M7 8l-2 6h4zM19 8l-2 6h4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 서버 전송·저장 0</span>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mock-top"><span>한 달 본인부담</span><b>3등급 · 일반</b></div>
+      <div class="mock-row">
+        <div class="mock-card home"><i>집에서</i><b>18.8만</b><small>방문요양 3시간 주5회</small></div>
+        <div class="mock-card fac"><i>요양원</i><b>48.9만</b><small>노인요양시설 30일</small></div>
+      </div>
+      <div class="mock-diff"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M9 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 같은 등급, 월 30만원 차이</div>
+      <div class="mock-bars">
+        <div class="h"><span>돌봄 시간</span><i><b></b></i><span>66h</span></div>
+        <div class="f"><span>돌봄 시간</span><i><b></b></i><span>720h</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout" id="calc">
+
+    <!-- ══════════ 입력 ══════════ -->
+    <div class="col-input no-print">
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2><span class="step">1</span>등급과 본인부담</h2>
+          <p class="hint">인정서에 적힌 등급을 고르세요.</p>
+        </div>
+        <div class="chiprow" id="gradeRow" role="group" aria-label="장기요양등급">
+          <button class="chip" type="button" data-grade="1" aria-pressed="false">1등급<small>최중증</small></button>
+          <button class="chip" type="button" data-grade="2" aria-pressed="false">2등급<small>중증</small></button>
+          <button class="chip" type="button" data-grade="3" aria-pressed="true">3등급<small>중등증</small></button>
+          <button class="chip" type="button" data-grade="4" aria-pressed="false">4등급<small>경증</small></button>
+          <button class="chip" type="button" data-grade="5" aria-pressed="false">5등급<small>경증</small></button>
+          <button class="chip" type="button" data-grade="T" aria-pressed="false">인지지원<small>치매 경도</small></button>
+        </div>
+        <p class="sub">본인부담 자격</p>
+        <div class="chiprow" id="copayRow" role="group" aria-label="본인부담 구분">
+          <button class="chip" type="button" data-copay="normal" aria-pressed="true">일반<small>재가 15% · 시설 20%</small></button>
+          <button class="chip" type="button" data-copay="r40" aria-pressed="false">40% 감경<small>재가 9% · 시설 12%</small></button>
+          <button class="chip" type="button" data-copay="r60" aria-pressed="false">60% 감경<small>재가 6% · 시설 8%</small></button>
+          <button class="chip" type="button" data-copay="free" aria-pressed="false">면제<small>기초생활 의료급여</small></button>
+        </div>
+        <div class="note plain"><b>급여확인서의 본인부담률을 먼저 보세요.</b> 감경은 매달 건강보험료·재산을 공단이 확인해 정하고 급여확인서에 표시됩니다. 모르면 가늠만 해 보세요 — 건강보험료 순위 하위 25% 이하면 60%, 25~50%면 40% 감경이 적용될 수 있습니다(직장가입자는 재산 기준도 함께, 의료급여 수급권자(기초생활 의료급여 제외)·차상위 경감 대상 등 다른 사유도 있음).</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2><span class="step">2</span>집에서 (재가급여)</h2>
+          <p class="hint">한 달에 쓸 만큼만 넣으세요.</p>
+        </div>
+        <div class="presets" id="presetRow" role="group" aria-label="돌봄 강도 예시">
+          <button class="preset" type="button" data-preset="light" aria-pressed="false">가볍게 · 주2회 1시간 30분</button>
+          <button class="preset" type="button" data-preset="base" aria-pressed="true">기본 · 주5회 3시간</button>
+          <button class="preset" type="button" data-preset="full" aria-pressed="false">든든 · 주야간보호 + 방문요양</button>
+        </div>
+        <div class="note hidden" id="tGuard"><b>인지지원등급</b>은 일반 방문요양·방문목욕·방문간호를 쓸 수 없습니다(고시 제2조③). 주·야간보호(치매전담실 포함)와 가족휴가제(단기보호·종일 방문요양), 복지용구만 이용합니다.</div>
+        <div class="rows">
+          <div class="row" id="rowVisit">
+            <label for="vMin">방문요양 (1회 시간)
+              <span>요양보호사가 집으로 옵니다</span></label>
+            <select id="vMin" aria-label="방문요양 1회 시간">
+              <option value="0">안 씀</option>
+              <option value="30">30분</option>
+              <option value="60">1시간</option>
+              <option value="90">1시간 30분</option>
+              <option value="120">2시간</option>
+              <option value="150">2시간 30분</option>
+              <option value="180" selected>3시간</option>
+              <option value="210">3시간 30분</option>
+              <option value="240">4시간</option>
+            </select>
+            <input type="number" id="vWeek" value="5" min="0" max="7" step="1" inputmode="numeric" aria-label="방문요양 주 횟수">
+            <span class="unit" id="vWeekUnit">회/주</span>
+          </div>
+          <div class="row">
+            <label for="dcType">주·야간보호
+              <span>낮 동안 센터에서</span></label>
+            <select id="dcType" aria-label="주야간보호 종류">
+              <option value="none">안 씀</option>
+              <option value="normal">일반 주·야간보호</option>
+              <option value="dementia">치매전담실</option>
+            </select>
+            <input type="number" id="dcWeek" value="0" min="0" max="7" step="1" inputmode="numeric" aria-label="주야간보호 주 일수">
+            <span class="unit" id="dcWeekUnit">일/주</span>
+          </div>
+          <div class="row wide">
+            <label for="dcBand">이용 시간대
+              <span>8시간 이상이면 한도가 늘어납니다</span></label>
+            <select id="dcBand" aria-label="주야간보호 이용 시간">
+              <option value="b2">3~6시간</option>
+              <option value="b3">6~8시간</option>
+              <option value="b4" selected>8~10시간</option>
+              <option value="b5">10~13시간</option>
+              <option value="b6">13시간 초과</option>
+            </select>
+          </div>
+          <div class="row" id="rowBath">
+            <label for="bathType">방문목욕</label>
+            <select id="bathType" aria-label="방문목욕 종류">
+              <option value="none">안 씀</option>
+              <option value="vehIn">차량 내 목욕</option>
+              <option value="vehHome">가정 내 목욕</option>
+              <option value="noVeh">차량 미이용</option>
+            </select>
+            <input type="number" id="bathMonth" value="0" min="0" max="8" step="1" inputmode="numeric" aria-label="방문목욕 월 횟수">
+            <span class="unit">회/월</span>
+          </div>
+          <div class="row" id="rowNurse">
+            <label for="nurseType">방문간호</label>
+            <select id="nurseType" aria-label="방문간호 시간">
+              <option value="none">안 씀</option>
+              <option value="n30">30분 미만</option>
+              <option value="n60">30~60분</option>
+              <option value="n90">60분 이상</option>
+            </select>
+            <input type="number" id="nurseMonth" value="0" min="0" max="30" step="1" inputmode="numeric" aria-label="방문간호 월 횟수">
+            <span class="unit">회/월</span>
+          </div>
+          <div class="row wide solo">
+            <label for="regaExtra">재가 비급여 (월)
+              <span>주·야간보호 식사재료비·이용료 등</span></label>
+            <input type="number" id="regaExtra" value="0" min="0" max="3000000" step="10000" inputmode="numeric" aria-label="재가 비급여 월 금액">
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="monthMode"> <span><b>월 단위로 직접 입력</b> — 주 횟수·일수를 한 달 실제 횟수·일수로 계산합니다(주×4.345 환산 안 함)</span></label>
+        <label class="check"><input type="checkbox" id="famCare"> <span>가족이 요양보호사로 <b>방문요양을 제공하는 달</b> — 60분(가-2) 수가·월 20일까지만, 주·야간보호 한도 추가 산정(10·20%)도 빠집니다</span></label>
+        <div class="note hidden" id="visitGuard"></div>
+        <div class="note" id="regaNote"><b>210·240분 방문요양</b>은 1·2등급이 하루 1회, 3·4등급은 월 4일까지만, 5등급은 인지활동형(1회 120~180분)만 가능합니다. 주 횟수·일수는 월 4.345주(365÷7÷12)로 환산해 반올림하며(화면에 월 환산값 표시, 주·야간보호는 월 30일 기준), 실제 청구는 기관의 월간 계획 기준입니다. 주·야간보호 치매전담실은 치매 상병 소견·최근 2년 진료내역 등 요건을 갖춘 2~5등급·인지지원등급이 이용합니다(고시 제71조·제74조①). 본인부담은 10원 미만을 절사하고, 야간·공휴일 가산은 넣지 않았습니다.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2><span class="step">3</span>요양원 (시설급여)</h2>
+          <p class="hint">입소한다면 한 달에 얼마인지.</p>
+        </div>
+        <div class="rows">
+          <div class="row wide">
+            <label for="facType">시설 유형</label>
+            <select id="facType" aria-label="요양시설 유형">
+              <option value="f1" selected>노인요양시설 · 2.1명당 1명 이상</option>
+              <option value="f2">노인요양시설 · 2.1명당 1명 미만</option>
+              <option value="f3">노인요양공동생활가정</option>
+              <option value="f4">치매전담실 · 가형</option>
+              <option value="f5">치매전담실 · 나형</option>
+              <option value="f6">치매전담형 공동생활가정</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="facDays">입소 일수</label>
+            <input type="number" id="facDays" value="30" min="1" max="31" step="1" inputmode="numeric" aria-label="입소 일수">
+            <span class="unit">일/월</span>
+          </div>
+          <div class="row wide solo">
+            <label for="facExtra">비급여 (월)
+              <span>식사재료비·상급침실·이미용 등</span></label>
+            <input type="number" id="facExtra" value="0" min="0" max="3000000" step="10000" inputmode="numeric" aria-label="월 비급여 금액">
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <div class="note" id="facNote"><b>식사재료비 등은 급여가 아닙니다</b> — 시설이 공단에 신고·게시하는 비급여라 시설마다 다릅니다. 안내받은 금액이 있으면 넣어 보세요. 모르면 0으로 두고 급여 본인부담만 비교하세요. 기초생활수급자도 비급여는 전액 본인입니다.</div>
+        <div class="note hidden" id="facGuard"></div>
+      </section>
+
+      <section class="panel no-print" style="padding:14px 18px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn primary" type="button" id="btnCalc">결과 다시 계산</button>
+          <button class="btn ghost sm" type="button" id="btnReset">처음 값으로</button>
+          <span class="hint" style="margin-left:auto">입력값은 이 브라우저 안에서만 계산됩니다.</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════ 결과 ══════════ -->
+    <div class="col-result" id="calcResult">
+      <div class="result" role="region" aria-live="polite" aria-label="계산 결과">
+        <h3>이번 달 예상 본인부담</h3>
+        <p class="rsum" id="rSub">3등급 · 일반 (재가 15% · 시설 20%)</p>
+
+        <div class="rgrid">
+          <div class="rblock home">
+            <div class="rh"><i>집에서 · 재가급여</i><b id="rHomeBadge">한도 54%</b></div>
+            <div class="rbig" id="rHomeBig">0원<small>/월</small></div>
+            <div class="rline"><span>급여비용 합계</span><span id="rHomeTotal">0원</span></div>
+            <div class="rline sub"><span>공단 부담</span><span id="rHomeFund">0원</span></div>
+            <div class="rline sub"><span>월 한도</span><span id="rHomeLimit">0원</span></div>
+            <div class="rline sub hidden" id="rExceedRow"><span>한도 초과(전액 본인)</span><span id="rHomeExceed">0원</span></div>
+            <div class="rline sub"><span>급여 본인부담</span><span id="rHomeSelf">0원</span></div>
+            <div class="rline sub"><span>비급여</span><span id="rHomeExtra">0원</span></div>
+            <div class="gauge">
+              <div class="gauge-top"><span id="rHomeBarTxt">한도 사용 0%</span><span id="rHomeRest">남은 한도 0원</span></div>
+              <div class="gauge-bar"><b id="rHomeBar" style="width:0%"></b></div>
+            </div>
+            <div class="rline sub" style="margin-top:8px"><span>한 달 돌봄 시간</span><span id="rHomeHours">0시간</span></div>
+            <div id="rBreakdown"></div>
+          </div>
+
+          <div class="rblock fac">
+            <div class="rh"><i>요양원 · 시설급여</i><b id="rFacBadge">30일</b></div>
+            <div class="rbig" id="rFacBig">0원<small>/월</small></div>
+            <div class="rline"><span>1일 급여비용</span><span id="rFacPerDay">0원</span></div>
+            <div class="rline sub"><span>급여비용 합계</span><span id="rFacTotal">0원</span></div>
+            <div class="rline sub"><span>급여 본인부담</span><span id="rFacSelf">0원</span></div>
+            <div class="rline sub"><span>비급여</span><span id="rFacExtra">0원</span></div>
+            <div class="rline sub"><span>1년이면</span><span id="rFacYear">0원</span></div>
+          </div>
+        </div>
+
+        <div class="rdiff" id="rDiff">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 8l-5 4 5 4M17 8l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="rDiffTxt">등급과 자격을 고르면 차이가 나옵니다.</span>
+        </div>
+
+        <div class="ractions">
+          <button class="btn sm" type="button" id="btnCopy">결과 복사</button>
+          <button class="btn sm" type="button" id="btnPrint2">PDF로 인쇄</button>
+        </div>
+        <p class="rfoot">2026년 1월 1일 시행 수가 고시 기준 예상치입니다. 실제 금액은 공단 급여확인서와 기관 청구서로 확인하세요. 이 사이트는 공단·정부기관의 공식 서비스가 아닙니다.</p>
+      </div>
+
+      <section class="panel no-print" style="margin-top:14px">
+        <h2 style="font-size:14.5px;margin-bottom:8px">남은 한도, 이렇게 쓸 수 있어요</h2>
+        <p class="hint" id="rSuggest" style="line-height:1.7">재가급여를 넣으면 남은 한도로 더 받을 수 있는 돌봄을 계산해 드립니다.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ══════════ 섹션 ══════════ -->
+  <section class="sec" id="limits">
+    <div class="sec-head">
+      <div>
+        <h2>같은 등급, 자격별로 얼마나 줄어드나</h2>
+        <p>지금 넣은 이용 계획 그대로 본인부담률만 바꿔 본 표입니다. 감경은 신청이 아니라 공단이 매달 건강보험료·재산을 확인해 정합니다.</p>
+      </div>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <caption class="hidden">자격별 본인부담 비교</caption>
+        <thead><tr><th>본인부담 자격</th><th>재가 월 납부액</th><th>요양원 월 납부액</th><th>일반 대비</th></tr></thead>
+        <tbody id="tblCopay"></tbody>
+      </table>
+    </div>
+    <p class="scrollhint">← 좌우로 넘겨서 보세요</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <h2>요양원, 유형별로 한 달 얼마</h2>
+        <p>같은 등급이라도 시설 유형과 요양보호사 배치에 따라 1일 수가가 다릅니다. 비급여는 위에서 넣은 금액을 그대로 더했습니다.</p>
+      </div>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <caption class="hidden">시설 유형별 월 비용</caption>
+        <thead><tr><th>시설 유형</th><th>1일 수가</th><th>월 급여비용</th><th>급여 본인부담</th><th>비급여 포함</th></tr></thead>
+        <tbody id="tblFac"></tbody>
+      </table>
+    </div>
+    <p class="scrollhint">← 좌우로 넘겨서 보세요</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <h2 id="tableTitle">월 한도액으로 방문요양 몇 번까지</h2>
+        <p id="tableDesc">재가급여 <b>기본</b> 한도를 방문요양에만 쓴다면 한 달에 몇 번 올 수 있는지입니다. 한도를 넘긴 금액은 감경 없이 전액 본인부담입니다.</p>
+      </div>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <caption class="hidden">한도 소진 계산</caption>
+        <thead><tr><th>1회 시간</th><th>1회 수가</th><th>월 가능 횟수</th><th>그때 본인부담</th></tr></thead>
+        <tbody id="tblVisits"></tbody>
+      </table>
+    </div>
+    <p class="scrollhint">← 좌우로 넘겨서 보세요</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <h2>한도는 이럴 때 늘어납니다</h2>
+        <p>주·야간보호를 충분히 쓰면 월 한도액을 추가로 산정받을 수 있습니다. 다만 조건을 못 채우면 초과분은 전액 본인부담입니다.</p>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3><span class="dot2"></span>주·야간보호 15일 이상</h3>
+        <p>하루 8시간 이상으로 <b>월 15일 이상</b> 이용하면 1·2등급은 한도의 10%, 3~5등급은 20% 범위에서 더 쓸 수 있습니다(고시 제13조⑦2호). 6~8시간 구간으로는 아무리 다녀도 추가되지 않습니다.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot2"></span>치매전담실 15일 이상</h3>
+        <p>주·야간보호 내 <b>치매전담실</b>을 하루 8시간 이상, 월 15일 이상 이용하면 한도의 <b>50%</b> 범위에서 더 산정됩니다. 인지지원등급은 월 9일 이상이면 30%입니다(제13조⑦1호·⑧).</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot2"></span>가족이 요양보호사인 달</h3>
+        <p>가족인 요양보호사에게 방문요양을 받은 달에는 위 10%·20% 추가 산정이 되지 않습니다(제13조⑦2호 단서). 치매전담실 50%에는 이 제한이 없습니다. 그 달 방문요양은 시간과 무관하게 <b>60분(가-2) 수가로 월 20일까지만</b> 산정됩니다(제23조④·⑤).</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot2"></span>이 비용은 한도 밖</h3>
+        <p>방문간호 일부, 이동서비스비, 목욕 가산, 단기보호(가족휴가제), 중증 수급자 가산, 의사소견서 발급비는 월 한도액에 포함되지 않습니다(제13조②).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="guide">
+    <div class="sec-head">
+      <div>
+        <h2>돈보다 먼저 정할 세 가지</h2>
+        <p>비용은 계산이 되지만, 밤과 새벽을 누가 맡는지는 계산이 안 됩니다. 순서를 바꾸면 나중에 덜 힘듭니다.</p>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>① 밤에 돌봐 줄 사람이 있나</h3>
+        <p>방문요양은 정해진 시간만 옵니다. 밤에 자주 깨거나 화장실 도움이 필요하면 남는 시간은 가족 몫입니다. 이 시간이 버티기 어렵다면 비용이 더 들어도 시설이 안전합니다.</p>
+      </div>
+      <div class="card">
+        <h3>② 낮에 혼자 계셔도 되나</h3>
+        <p>낮에 비는 시간이 길면 주·야간보호를 함께 써야 합니다. 센터 왕복 이동서비스와 8시간 이상 이용 여부가 한도 추가 산정의 갈림길입니다.</p>
+      </div>
+      <div class="card">
+        <h3>③ 요양원 입소가 되는 등급인가</h3>
+        <p>1·2등급은 원칙적으로 입소할 수 있고, 3~5등급은 등급판정위원회가 시설급여가 필요하다고 인정한 경우에만 들어갈 수 있습니다(노인장기요양보험법 시행령 제6조).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <h2>신청부터 이용까지</h2>
+        <p>등급 없이는 계산도 시작되지 않습니다. 신청은 가까운 주민센터나 공단 지사, 복지로에서 할 수 있습니다.</p>
+      </div>
+    </div>
+    <details class="acc" open>
+      <summary>1. 신청 — 등급 판정</summary>
+      <p>만 65세 이상(또는 노인성 질병이 있는 65세 미만)이면 신청할 수 있습니다. 장기요양인정신청서(소득·재산 신고 사항 포함)와 신분증을 내고, 공단이 요청하면 의사소견서를 준비합니다. 공단의 방문조사와 등급판정위원회를 거쳐 등급이 정해집니다. 문의는 국민건강보험공단 1577-1000.</p>
+    </details>
+    <details class="acc">
+      <summary>2. 급여 종류 정하기 — 재가냐 시설이냐</summary>
+      <p>등급을 받으면 장기요양인정서에 이용할 수 있는 급여 종류가 적혀 나옵니다. 재가는 방문요양·주·야간보호·방문목욕·방문간호·복지용구로, 시설은 노인요양시설·공동생활가정 입소로 나뉩니다. 재가와 시설을 동시에 이용할 수는 없습니다.</p>
+    </details>
+    <details class="acc">
+      <summary>3. 기관 계약 — 청구서 확인</summary>
+      <p>기관을 고르고 계약한 뒤 급여를 이용합니다. 매달 오는 청구서에는 급여비용, 본인부담금, 비급여가 나뉘어 있습니다. 계산기 금액과 다르면 야간·공휴일 가산, 이동서비스, 비급여 항목을 먼저 확인하세요.</p>
+    </details>
+    <details class="acc">
+      <summary>4. 연말정산 — 의료비 세액공제</summary>
+      <p>장기요양 본인부담금은 조건을 갖추면 의료비 세액공제 대상에 포함될 수 있습니다. 실제로 의료비를 부담한 근로자가 부양가족 요건과 의료비 세액공제 요건(총급여의 3% 초과분 등)을 갖춰야 하며, 공제 대상·한도는 그해 기준을 따라야 합니다. 국세청(126)이나 홈택스에서 확인하세요.</p>
+    </details>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><div><h2>자주 묻는 질문</h2></div></div>
+    <details class="acc">
+      <summary>재가급여가 항상 더 싼가요?</summary>
+      <p>본인부담만 보면 대개 재가가 적습니다. 다만 재가는 하루 몇 시간 돌봄이고, 남는 시간의 가족 돌봄과 식비·기저귀·난방 같은 생활비가 따로 듭니다. 요양원은 24시간 돌봄에 식사재료비 등 비급여가 붙습니다. 비용과 안전을 함께 보세요.</p>
+    </details>
+    <details class="acc">
+      <summary>인지지원등급이 쓸 수 있는 급여는?</summary>
+      <p>일반 방문요양·방문목욕·방문간호와 요양원 입소는 안 됩니다. 주·야간보호(치매전담실 포함)와 가족휴가제의 단기보호·종일 방문요양(연 12일, 한도 밖), 복지용구(연 160만원)를 이용합니다(고시 제2조③·제36조의2). 그래서 이 계산기는 인지지원등급을 고르면 방문요양·목욕·간호를 잠그고 주·야간보호만 계산합니다.</p>
+    </details>
+    <details class="acc">
+      <summary>한도를 넘겨 쓰면 어떻게 되나요?</summary>
+      <p>한도 초과분은 감경 대상이어도 전액 본인이 부담합니다. 이 계산기는 초과분을 그대로 더해 보여 줍니다. 초과가 보이면 주·야간보호 일수를 늘려 한도 추가 산정 요건을 채우는 편이 낫습니다.</p>
+    </details>
+    <details class="acc">
+      <summary>요양병원 비용도 계산되나요?</summary>
+      <p>아니요. 요양병원은 장기요양보험이 아니라 건강보험이라 수가 구조가 다릅니다(입원료·식대·간병 등). 이 계산기는 재가급여와 노인요양시설·공동생활가정만 다룹니다.</p>
+    </details>
+    <details class="acc">
+      <summary>계산 결과가 실제 청구서와 다릅니다.</summary>
+      <p>야간·공휴일·농어촌 가산, 이동서비스비, 목욕 가산, 기관별 비급여, 월 중 등급 변경·입퇴소 일수는 넣지 않았습니다. 실제 금액은 공단 급여확인서와 기관 청구서가 기준입니다.</p>
+    </details>
+    <details class="acc">
+      <summary>금액은 언제 바뀌나요?</summary>
+      <p>장기요양 수가와 월 한도액은 매년 1월 1일 고시로 바뀝니다. 이 페이지는 2026년 1월 1일 시행 고시(제2025-247호)를 2026-12-15에 확인해 반영했습니다.</p>
+    </details>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><div><h2>계산 기준과 출처 (확인일 2026-12-15)</h2></div></div>
+    <details class="acc">
+      <summary>근거 조문·금액·한도 전체 보기</summary>
+      <ul class="src">
+        <li>재가급여 월 한도액(1등급 2,512,900원 ~ 인지지원 676,320원), 방문요양·방문목욕·방문간호·주·야간보호·단기보호·시설급여 1일당 수가, 치매전담실 수가: 「장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시」(보건복지부고시 제2025-247호, 2025.12.30. 발령, 2026.1.1. 시행) — <a href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000271110" target="_blank" rel="noopener">국가법령정보센터</a>, <a href="https://www.longtermcare.or.kr/npbs/e/b/502/npeb502m01.web" target="_blank" rel="noopener">노인장기요양보험 누리집 월 한도액·급여비용</a></li>
+        <li>재가급여 월 한도액 추가 산정(주·야간보호 15일·1일 8시간 이상 → 1·2등급 10%, 3~5등급 20% / 치매전담실 50% / 인지지원등급 30%), 한도에 포함되지 않는 비용: 같은 고시 제13조⑦·⑧·②</li>
+        <li>본인부담률 재가 15%·시설 20%, 40% 감경 9%·12%, 60% 감경 6%·8%, 기초생활 의료급여 수급자 면제: 「노인장기요양보험법」 제40조, 같은 법 시행령 제15조의8, 「장기요양 본인부담금 감경에 관한 고시」 — <a href="https://www.nhis.or.kr/static/html/wbda/c/wbdac05.html" target="_blank" rel="noopener">국민건강보험공단 본인일부부담금 안내</a>, <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=2038" target="_blank" rel="noopener">찾기 쉬운 생활법령</a></li>
+        <li>가족인 요양보호사의 방문요양 수가(제공 시간과 무관하게 가-2, 월 20일)·한도 추가 산정 제외: 같은 고시 제23조④·⑤·⑧</li>
+        <li>인지활동형 방문요양(1회 120~180분, 하루 1회)과 5등급의 주·야간보호 동일 날 제공 금지: 같은 고시 제17조⑤·⑦·⑧. 인지활동형 수가표는 원문이 이미지라 120분 기준(가-4)으로 계산한 추정입니다.</li>
+        <li>현행 고시는 제2026-189호(2026.10.1. 시행)이고, 10월 개정은 섬·농어촌 지원금 등으로 <b>수가·월 한도액은 1월 시행분(제2025-247호)과 같습니다</b>(공단·민간 수가표 대조, 2026-12-15). 출처: 국가법령정보센터 고시 전문, <a href="https://www.longtermcare.or.kr/npbs/e/b/502/npeb502m01.web" target="_blank" rel="noopener">노인장기요양보험 누리집 월 한도액·급여비용</a></li>
+        <li>방문요양 가-7(210분)·가-8(240분)은 1·2등급만 하루 1회, 3·4등급은 특별한 요청이 있을 때 월 4일까지만 가능(제19조②·④), 5등급은 인지활동형(1회 120~180분, 가-1~가-4 수가)으로 이용(제17조⑦·제19조⑧)</li>
+        <li>치매전담실·치매전담형 시설급여 이용 요건(치매 상병 소견·최근 2년 진료내역 등, 2~5등급): 같은 고시 제71조·제74조</li>
+        <li>인지지원등급의 이용 가능 급여 제한(주·야간보호·가족휴가제·복지용구만, 일반 방문요양·방문목욕·방문간호 불가): 같은 고시 제2조③, 가족휴가제는 제36조의2</li>
+        <li>본인부담금 10원 미만 절사: 「장기요양급여비용 청구 및 심사·지급업무 처리기준」 제14조(노인장기요양보험법 제64조, 국고금관리법 제47조①)</li>
+        <li>비급여(식사재료비·상급침실·이미용비 등) 전액 본인부담: 노인장기요양보험법 시행규칙 제14조, 공단 본인일부부담금 안내</li>
+        <li>3~5등급 시설급여 입소 제한: 「노인장기요양보험법 시행령」 제6조</li>
+        <li>문의: 국민건강보험공단 1577-1000 · <a href="https://www.longtermcare.or.kr/" target="_blank" rel="noopener">longtermcare.or.kr</a> · 복지로 <a href="https://www.bokjiro.go.kr/" target="_blank" rel="noopener">bokjiro.go.kr</a></li>
+      </ul>
+    </details>
+    <details class="acc">
+      <summary>이 계산기가 하지 않는 일</summary>
+      <p>개별 수급자의 등급·감경 판정·잔여 한도를 조회하지 않습니다. 요양병원·간병비·복지용구는 다루지 않고(복지용구는 <a href="https://care.pickteller.com/">효도영수증</a>에서 계산합니다), 기관별 비급여 단가와 가산금도 넣지 않았습니다. 결과는 예상치이며, 이용 전 결정은 공단과 기관 안내로 확인하세요.</p>
+    </details>
+  </section>
+
+  <footer class="foot no-print">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="mark sm">
+          <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#1b1035"/>
+            <path d="M20 31.5V22" stroke="#f2edff" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M20 22c0-4.6-4.4-5.2-4.4-9.4" stroke="#7de3c0" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+            <path d="M20 22c0-4.6 4.4-5.2 4.4-9.4" stroke="#c9b6ff" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+            <circle cx="15.6" cy="11.4" r="2" fill="#7de3c0"/><circle cx="24.4" cy="11.4" r="2" fill="#c9b6ff"/>
+          </svg>
+        </span>
+        <p><b>요양갈림길</b><br><span>Pickteller 딸깍공방의 무료 계산 도구</span></p>
+      </div>
+      <div class="foot-links">
+        <div>
+          <h4>무료 도구</h4>
+          <a href="https://tax.pickteller.com/">환급시계</a>
+          <a href="https://forms.pickteller.com/">서식자판기</a>
+          <a href="https://homeshop.pickteller.com/">진짜총액</a>
+          <a href="https://quote.pickteller.com/">견적방패</a>
+          <a href="https://seller.pickteller.com/">팔면얼마</a>
+          <a href="https://payout.pickteller.com/">정산저울</a>
+          <a href="https://care.pickteller.com/">효도영수증</a>
+          <a href="https://stay.pickteller.com/">요양갈림길</a>
+        </div>
+        <div>
+          <h4>상품</h4>
+          <a href="https://payhip.com/Pickteller">Payhip</a>
+          <a href="https://hjjcreative7.gumroad.com">Gumroad</a>
+          <a href="https://ko-fi.com/pickteller/shop">Ko-fi</a>
+        </div>
+      </div>
+    </div>
+    <p class="micro">이 페이지는 노인장기요양보험 제도를 안내하는 계산 보조 도구이며, 국민건강보험공단·정부기관의 공식 서비스가 아닙니다. 금액은 2026년 1월 1일 시행 고시 기준 예상치이고, 실제 금액은 공단 급여확인서와 기관 청구서를 기준으로 확인하세요. 입력한 값은 서버로 전송·저장되지 않습니다.</p>
+  </footer>
+</main>
+
+<div class="print-only print-note">요양갈림길 · 비공식 참고용 계산 (2026년 1월 1일 시행 장기요양 수가 고시 제2025-247호, 확인일 2026-12-15) · 실제 금액은 공단 급여확인서와 기관 청구서 기준 · stay.pickteller.com</div>
+
+<div class="sticky-num no-print" id="stickyNum">
+  <div><span>집에서 / 요양원</span><b id="stickyVal">—</b></div>
+  <a class="sticky-go" href="#calcResult">결과 보기</a>
+</div>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 요양갈림길 — 2026 장기요양 수가 기준 재가 vs 시설 본인부담 비교
+   모든 계산은 브라우저 안에서만. 서버 전송·저장·쿠키 없음.
+   근거: 「장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시」
+         제2026-189호(2026.10.1. 시행, 현행) — 수가·월 한도액은 제2025-247호(2026.1.1.)와 동일
+         본인부담률: 노인장기요양보험법 제40조·시행령 제15조의8, 감경 고시 */
+(function () {
+  'use strict';
+
+  const MONTH_WEEKS = 4.345; // 월 평균 주수 (365/7/12 ≈ 4.345) — 실제 청구는 기관의 월간 계획 기준
+
+  const LIMIT = { 1: 2512900, 2: 2331200, 3: 1528200, 4: 1409700, 5: 1208900, T: 676320 };
+
+  const VISIT = { 30: 17450, 60: 25320, 90: 34120, 120: 43430, 150: 50640, 180: 57020, 210: 63530, 240: 70080 };
+  const BATH = { vehIn: 88990, vehHome: 80230, noVeh: 50100 };
+  const NURSE = { n30: 42880, n60: 53770, n90: 64690 };
+
+  const DAY = {
+    b2: { 1: 41820, 2: 38720, 3: 35740, 4: 34120, 5: 32490, T: 32490 },
+    b3: { 1: 56060, 2: 51930, 3: 47940, 4: 46300, 5: 44650, T: 44650 },
+    b4: { 1: 69730, 2: 64590, 3: 59640, 4: 58010, 5: 56360, T: 56360 },
+    b5: { 1: 76820, 2: 71160, 3: 65750, 4: 64090, 5: 62460, T: 56360 },
+    b6: { 1: 82370, 2: 76310, 3: 70500, 4: 68860, 5: 67240, T: 56360 }
+  };
+  const DEM = {
+    b2: { 2: 48700, 3: 44960, 4: 42910, 5: 40850, T: 40850 },
+    b3: { 2: 65320, 3: 60290, 4: 58260, 5: 56170, T: 56170 },
+    b4: { 2: 81270, 3: 75010, 4: 72980, 5: 70890, T: 70890 },
+    b5: { 2: 89530, 3: 82700, 4: 80600, 5: 78550, T: 70890 },
+    b6: { 2: 95980, 3: 88700, 4: 86620, 5: 84570, T: 70890 }
+  };
+  const FAC = {
+    f1: { 1: 93070, 2: 86340, 3: 81540, 4: 81540, 5: 81540 },
+    f2: { 1: 88520, 2: 82120, 3: 77540, 4: 77540, 5: 77540 },
+    f3: { 1: 74590, 2: 69210, 3: 63800, 4: 63800, 5: 63800 },
+    f4: { 2: 96950, 3: 89400, 4: 89400, 5: 89400 },
+    f5: { 2: 90160, 3: 83140, 4: 83140, 5: 83140 },
+    f6: { 2: 85790, 3: 79100, 4: 79100, 5: 79100 }
+  };
+  const FAC_NAME = {
+    f1: '노인요양시설 · 2.1명당 1명 이상',
+    f2: '노인요양시설 · 2.1명당 1명 미만',
+    f3: '노인요양공동생활가정',
+    f4: '치매전담실 · 가형',
+    f5: '치매전담실 · 나형',
+    f6: '치매전담형 공동생활가정'
+  };
+  const BAND_HOURS = { b2: 4.5, b3: 7, b4: 9, b5: 11.5, b6: 14 };
+  const BAND_OK = { b2: false, b3: false, b4: true, b5: true, b6: true }; // 1일 8시간 이상
+  const BAND_NAME = { b2: '3~6시간', b3: '6~8시간', b4: '8~10시간', b5: '10~13시간', b6: '13시간 초과' };
+
+  const COPAY = {
+    normal: { rega: 0.15, fac: 0.20, label: '일반' },
+    r40: { rega: 0.09, fac: 0.12, label: '40% 감경' },
+    r60: { rega: 0.06, fac: 0.08, label: '60% 감경' },
+    free: { rega: 0, fac: 0, label: '면제' }
+  };
+  const GRADE_NAME = { 1: '1등급', 2: '2등급', 3: '3등급', 4: '4등급', 5: '5등급', T: '인지지원등급' };
+
+  /* ─────────── helpers ─────────── */
+  const $ = (id) => document.getElementById(id);
+  const num = (v) => {
+    const n = Number(String(v).replace(/[^0-9.-]/g, ''));
+    return Number.isFinite(n) ? n : 0;
+  };
+  const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+  const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
+  const won = (n) => fmt(n) + '원';
+  const floor10 = (n) => Math.floor(n / 10) * 10;
+  const pct = (n) => Math.round(n * 100) + '%';
+  const man = (n) => (n >= 10000 ? (n / 10000).toFixed(n % 10000 === 0 ? 0 : 1) + '만' : fmt(n));
+
+  const state = { grade: '3', copay: 'normal' };
+
+  /* ─────────── 등급별 방문요양 제한 ─────────── */
+  // 인지지원등급: 일반 방문요양·목욕·간호 불가 (고시 제2조③)
+  // 5등급: 인지활동형 방문요양(1회 120~180분, 가-1~가-4)이라 180분 초과 불가 (제17조⑦·제19조⑧)
+  // 3·4등급: 210분 이상은 특별 요청 시 월 4일까지만 (제19조④)
+  function visitMinutes(g, mins) {
+    if (g === 'T') return 0;
+    if (g === '5') return 120; // 인지활동형 수가표를 확정할 수 없어 120분 기준으로 추정 (제17조⑤)
+    return mins;
+  }
+  function visitMonthlyCap(g, mins) {
+    if (mins >= 210 && (g === '3' || g === '4' || g === '5')) return 4;
+    return 31;
+  }
+
+  function readInputs() {
+    const monthMode = !!($('monthMode') && $('monthMode').checked);
+    return {
+      vMin: clamp(Math.round(num($('vMin').value)), 0, 240),
+      vWeek: clamp(Math.round(num($('vWeek').value)), 0, monthMode ? 31 : 7),
+      dcType: $('dcType').value,
+      dcWeek: clamp(Math.round(num($('dcWeek').value)), 0, monthMode ? 30 : 7),
+      dcBand: $('dcBand').value,
+      bathType: $('bathType').value,
+      bathMonth: clamp(Math.round(num($('bathMonth').value)), 0, 8),
+      nurseType: $('nurseType').value,
+      nurseMonth: clamp(Math.round(num($('nurseMonth').value)), 0, 30),
+      regaExtra: clamp(Math.round(num($('regaExtra').value)), 0, 3000000),
+      famCare: !!($('famCare') && $('famCare').checked),
+      monthMode: monthMode,
+      facType: $('facType').value,
+      facDays: clamp(Math.round(num($('facDays').value)) || 30, 1, 31),
+      facExtra: clamp(Math.round(num($('facExtra').value)), 0, 3000000)
+    };
+  }
+
+  /* ─────────── 재가급여 계산 ─────────── */
+  function calcRega(g, c, s) {
+    const items = [];
+    let total = 0, hours = 0, visits = 0, days = 0, notes = [];
+
+    const onlyDaycare = (g === 'T');
+    const mins = onlyDaycare ? 0 : visitMinutes(g, s.vMin);
+    const cap = visitMonthlyCap(g, mins);
+    const toMonth = function (n) { return s.monthMode ? n : Math.round(n * MONTH_WEEKS); };
+    visits = onlyDaycare ? 0 : Math.min(cap, toMonth(s.vWeek));
+
+    // 가족인 요양보호사(제23조④·⑤): 시간과 무관하게 가-2(60분) 수가, 월 20일까지만
+    if (s.famCare) visits = Math.min(visits, 20);
+
+    if (mins > 0 && visits > 0 && VISIT[mins]) {
+      const unit = s.famCare ? VISIT[60] : VISIT[mins];
+      const sum = unit * visits;
+      items.push({
+        label: (s.famCare ? '가족인 요양보호사 방문요양(60분 기준) × ' + visits + '일'
+          : (g === '5' ? '인지활동형 방문요양 120분(추정) × ' : '방문요양 ') + (g === '5' ? '' : mins + '분 × ') + visits + '회'),
+        sum: sum
+      });
+      total += sum;
+      hours += (mins / 60) * visits;
+    }
+    if (s.vMin >= 210 && (g === '3' || g === '4') && s.vWeek > 0 && visits >= cap) {
+      notes.push('3·4등급의 210·240분 방문요양은 특별한 요청이 있을 때 월 4일까지만 인정되어 4회로 계산했습니다(고시 제19조④). 나머지 날은 180분 이하로 나눠 넣어 보세요.');
+    }
+    if (g === '5') {
+      notes.push('5등급 방문요양은 인지활동형(1회 120~180분, 하루 1회)만 가능합니다(고시 제17조⑤·⑦). 인지활동형 수가는 120분 기준(가-4)으로 계산한 <b>추정</b>이라 실제 금액은 기관 청구서로 확인하세요.');
+    }
+    if (s.famCare) {
+      notes.push('가족인 요양보호사가 제공한 방문요양은 제공 시간과 상관없이 60분(가-2) 수가로 월 20일까지만 산정됩니다(고시 제23조④·⑤).');
+    }
+
+    if (s.dcType !== 'none' && s.dcWeek > 0) {
+      days = Math.min(30, toMonth(s.dcWeek));
+      // 5등급: 인지활동형 방문요양과 주·야간보호는 같은 날 불가 (제17조⑧)
+      if (g === '5' && visits > 0) {
+        const allowed = Math.max(0, 30 - visits);
+        if (days > allowed) {
+          days = allowed;
+          notes.push('5등급은 인지활동형 방문요양과 주·야간보호를 같은 날 이용할 수 없어, 주·야간보호를 ' + allowed + '일로 계산했습니다(고시 제17조⑧).');
+        }
+      }
+      const table = s.dcType === 'dementia' ? DEM : DAY;
+      const unit = table[s.dcBand] && table[s.dcBand][g];
+      if (!unit) {
+        notes.push('1등급은 주·야간보호 내 치매전담실 이용 대상이 아니라 이 항목을 계산하지 않았습니다(고시 제71조·제74조①). 일반 주·야간보호로 바꿔 보세요.');
+      }
+      if (unit && days > 0) {
+        const sum = unit * days;
+        items.push({
+          label: (s.dcType === 'dementia' ? '주·야간보호(치매전담실)' : '주·야간보호') + ' ' + BAND_NAME[s.dcBand] + ' × ' + days + '일',
+          sum: sum
+        });
+        total += sum;
+        hours += BAND_HOURS[s.dcBand] * days;
+      }
+    }
+
+    if (!onlyDaycare && s.bathType !== 'none' && s.bathMonth > 0 && BATH[s.bathType]) {
+      const sum = BATH[s.bathType] * s.bathMonth;
+      items.push({ label: '방문목욕 × ' + s.bathMonth + '회', sum: sum });
+      total += sum;
+      hours += s.bathMonth;
+    }
+
+    if (!onlyDaycare && s.nurseType !== 'none' && s.nurseMonth > 0 && NURSE[s.nurseType]) {
+      const sum = NURSE[s.nurseType] * s.nurseMonth;
+      items.push({ label: '방문간호 × ' + s.nurseMonth + '회', sum: sum });
+      total += sum;
+      hours += (s.nurseType === 'n30' ? 0.4 : s.nurseType === 'n60' ? 0.75 : 1.2) * s.nurseMonth;
+    }
+
+    // 월 한도액 추가 산정 (고시 제13조⑦·⑧)
+    const base = LIMIT[g];
+    let extraPct = 0, extraWhy = '', blocked = '';
+    if (s.dcType !== 'none' && days > 0) {
+      const eightHours = BAND_OK[s.dcBand];
+      if (s.dcType === 'dementia') {
+        if (g === 'T') {
+          if (days >= 9 && eightHours) { extraPct = 0.30; extraWhy = '인지지원 치매전담실 월 9일 이상 → 한도 최대 +30%'; }
+        } else if (g !== '1') {
+          if (days >= 15 && eightHours) { extraPct = 0.50; extraWhy = '치매전담실 월 15일 이상 → 한도 최대 +50%'; }
+        }
+      } else if (g !== 'T') {
+        if (days >= 15 && eightHours) {
+          if (s.famCare) {
+            blocked = '가족인 요양보호사에게 방문요양을 받은 달이라 주·야간보호 한도 추가 산정(10·20%)이 되지 않습니다(고시 제13조⑦2호 단서).';
+          } else {
+            extraPct = (g === '1' || g === '2') ? 0.10 : 0.20;
+            extraWhy = '주·야간보호 월 15일 이상 → 한도 최대 +' + pct(extraPct);
+          }
+        }
+      }
+    }
+    const limit = Math.floor(base * (1 + extraPct));
+
+    const covered = Math.min(total, limit);
+    const exceeded = Math.max(0, total - limit);
+    const self = floor10(covered * c.rega + exceeded);
+    const fund = Math.max(0, total - self);
+
+    return {
+      items: items, total: total, hours: hours, visits: visits, days: days,
+      limitBase: base, limit: limit, extraPct: extraPct, extraWhy: extraWhy, blocked: blocked,
+      covered: covered, exceeded: exceeded, self: self, fund: fund,
+      remaining: Math.max(0, limit - total),
+      util: limit > 0 ? total / limit : 0,
+      notes: notes,
+      monthly: self + s.regaExtra,
+      extra: s.regaExtra
+    };
+  }
+
+  /* ─────────── 시설급여 계산 ─────────── */
+  function calcFac(g, c, s) {
+    if (g === 'T') return { available: false, reason: '인지지원등급은 시설급여 대상이 아닙니다.' };
+    const perDay = FAC[s.facType] && FAC[s.facType][g];
+    if (!perDay) return { available: false, reason: '이 등급은 이 시설 유형을 쓸 수 없습니다.' };
+    const total = perDay * s.facDays;
+    const self = floor10(total * c.fac);
+    const monthly = self + s.facExtra;
+    return {
+      available: true, perDay: perDay, days: s.facDays, total: total,
+      self: self, extra: s.facExtra, monthly: monthly, yearly: monthly * 12
+    };
+  }
+
+  /* ─────────── render ─────────── */
+  function compute() {
+    const s = readInputs();
+    const g = state.grade;
+    const c = COPAY[state.copay];
+    const rega = calcRega(g, c, s);
+    const fac = calcFac(g, c, s);
+
+    $('rSub').textContent = GRADE_NAME[g] + ' · ' + c.label +
+      ' (재가 ' + Math.round(c.rega * 100) + '% · 시설 ' + Math.round(c.fac * 100) + '%)';
+
+    // 재가
+    $('rHomeBig').innerHTML = won(rega.monthly) + '<small>/월</small>';
+    $('rHomeTotal').textContent = won(rega.total);
+    $('rHomeFund').textContent = won(rega.fund);
+    $('rHomeSelf').textContent = won(rega.self);
+    $('rHomeExtra').textContent = rega.extra > 0 ? won(rega.extra) : '0원';
+    $('rHomeLimit').textContent = won(rega.limit) + (rega.extraPct ? ' (최대 +' + pct(rega.extraPct) + ')' : '');
+    $('rHomeBadge').textContent = '한도 ' + Math.round(rega.util * 100) + '%';
+    $('rHomeBarTxt').textContent = '한도 사용 ' + Math.round(rega.util * 100) + '%';
+    $('rHomeRest').textContent = rega.exceeded > 0 ? '초과 ' + won(rega.exceeded) : '남은 한도 ' + won(rega.remaining);
+    const bar = $('rHomeBar');
+    bar.style.width = Math.min(100, Math.round(rega.util * 100)) + '%';
+    bar.className = rega.exceeded > 0 ? 'over' : '';
+    $('rHomeHours').textContent = rega.hours > 0 ? (Math.round(rega.hours * 10) / 10) + '시간' : '0시간';
+    $('rExceedRow').classList.toggle('hidden', rega.exceeded <= 0);
+    if (rega.exceeded > 0) $('rHomeExceed').textContent = won(rega.exceeded);
+
+    let bd = '';
+    if (rega.items.length === 0) {
+      bd = '<div class="rline sub"><span>재가급여 이용 없음</span><span>0원</span></div>';
+    } else {
+      rega.items.forEach(function (it) {
+        bd += '<div class="rline sub"><span>' + it.label + '</span><span>' + won(it.sum) + '</span></div>';
+      });
+      if (rega.extraWhy) {
+        bd += '<div class="rline sub"><span style="color:#8ff0cd">' + rega.extraWhy + '</span><span></span></div>';
+      }
+    }
+    $('rBreakdown').innerHTML = bd;
+
+    // 입력 제한 안내
+    const guard = [].concat(rega.notes);
+    if (rega.blocked) guard.push(rega.blocked);
+    $('visitGuard').classList.toggle('hidden', guard.length === 0);
+    $('visitGuard').innerHTML = guard.join('<br>');
+
+    // 시설
+    if (fac.available) {
+      $('rFacBig').innerHTML = won(fac.monthly) + '<small>/월</small>';
+      $('rFacBadge').textContent = fac.days + '일';
+      $('rFacPerDay').textContent = won(fac.perDay);
+      $('rFacTotal').textContent = won(fac.total);
+      $('rFacSelf').textContent = won(fac.self);
+      $('rFacExtra').textContent = fac.extra > 0 ? won(fac.extra) : '0원 (직접 입력)';
+      $('rFacYear').textContent = won(fac.yearly);
+    } else {
+      $('rFacBig').innerHTML = '—';
+      $('rFacBadge').textContent = '해당 없음';
+      $('rFacPerDay').textContent = '—';
+      $('rFacTotal').textContent = '—';
+      $('rFacSelf').textContent = '—';
+      $('rFacExtra').textContent = '—';
+      $('rFacYear').textContent = '—';
+    }
+
+    // 시설 이용 조건 안내
+    const facGuard = [];
+    if (g === 'T') {
+      facGuard.push('인지지원등급은 요양원(시설급여)에 입소할 수 없습니다. 주·야간보호·가족휴가제·복지용구를 이용하세요(고시 제2조③).');
+    } else if (g === '3' || g === '4' || g === '5') {
+      facGuard.push('3~5등급은 등급판정위원회가 시설급여가 필요하다고 인정한 경우에만 입소할 수 있습니다(시행령 제6조). 인정 전이라면 위 금액은 참고치입니다.');
+    }
+    if (s.facType === 'f4' || s.facType === 'f5' || s.facType === 'f6') {
+      facGuard.push('치매전담실·치매전담형은 의사소견서에 치매 상병이 있거나 최근 2년 이내 치매 진료내역이 있는 등 이용 요건을 갖춘 2~5등급이 이용합니다(고시 제71조).');
+    }
+    $('facGuard').classList.toggle('hidden', facGuard.length === 0);
+    $('facGuard').innerHTML = facGuard.join('<br>');
+
+    // 차이
+    const dEl = $('rDiffTxt');
+    if (fac.available) {
+      const diff = fac.monthly - rega.monthly;
+      if (rega.monthly === 0 && fac.monthly === 0) {
+        dEl.textContent = '두 갈래 모두 0원(면제)입니다.';
+      } else if (rega.monthly === 0) {
+        dEl.textContent = '재가급여 이용을 넣으면 차이를 계산합니다. 지금은 요양원 월 ' + won(fac.monthly) + '입니다.';
+      } else if (diff > 0) {
+        dEl.textContent = '요양원이 월 ' + won(diff) + ' 더 듭니다. 1년이면 ' + won(diff * 12) + '.';
+      } else if (diff < 0) {
+        dEl.textContent = '이 조건에서는 요양원이 월 ' + won(-diff) + ' 적게 듭니다.';
+      } else {
+        dEl.textContent = '두 갈래 금액이 같습니다.';
+      }
+    } else {
+      dEl.textContent = fac.reason || '시설급여를 계산할 수 없습니다.';
+    }
+
+    // 남은 한도 활용 제안
+    const sug = [];
+    if (rega.total <= 0) {
+      sug.push(onlyDaycareMsg(g) || '위 2번에서 <b>이용할 급여와 횟수</b>를 넣으면 본인부담이 계산됩니다.');
+    } else if (rega.exceeded > 0) {
+      sug.push('<b>한도를 ' + won(rega.exceeded) + ' 넘었습니다.</b> 넘은 금액은 감경 없이 전액 본인부담입니다.');
+      if (g !== 'T') sug.push('주·야간보호를 하루 8시간 이상 월 15일 넘게 쓰면 한도가 늘어납니다(치매전담실은 50%).');
+    } else {
+      const rest = rega.remaining;
+      const leftDays = Math.max(0, 30 - rega.days);
+      const dayUnit = DAY.b2[g];
+      const d3 = Math.min(leftDays, Math.floor(rest / dayUnit));
+      if (g !== 'T' && !s.famCare) {
+        const leftVisits = Math.max(0, 31 - rega.visits);
+        const n60 = Math.min(leftVisits, Math.floor(rest / VISIT[60]));
+        if (n60 > 0) {
+          sug.push('남은 한도 ' + won(rest) + '로 <b>방문요양 60분 ' + n60 + '회</b>를 더 받을 수 있습니다(본인부담 약 ' +
+            won(floor10(n60 * VISIT[60] * c.rega)) + ').');
+        }
+      }
+      if (d3 > 0) {
+        sug.push((g === 'T' ? '' : '또는 ') + '<b>주·야간보호 3~6시간 ' + d3 + '일</b>(본인부담 약 ' + won(floor10(d3 * dayUnit * c.rega)) + ')을 더 쓸 수 있습니다.');
+      }
+      if (rest > 0 && rest < VISIT[60] && rega.days >= 30) {
+        sug.push('남은 한도 ' + won(rest) + '는 한 번의 방문(60분 ' + won(VISIT[60]) + ')에도 모자랍니다.');
+      }
+      if (g !== 'T') {
+        if (s.famCare) {
+          sug.push('가족요양을 받는 달에는 주·야간보호 한도 추가 산정(10·20%)이 되지 않으니, 한도는 기본액까지만 보세요.');
+        } else if (rega.days < 15) {
+          sug.push('필요한 돌봄이 이보다 많다면 <b>한도를 넘겨 쓰기보다</b> 주·야간보호를 하루 8시간 이상 월 15일 넘게 이용해 추가 산정 요건을 채우는 편이 낫습니다.');
+        }
+      }
+    }
+    $('rSuggest').innerHTML = sug.join(' ');
+
+    $('stickyVal').textContent = man(rega.monthly) + ' / ' + (fac.available ? man(fac.monthly) : '—');
+
+    renderTables(g, c, s, rega);
+
+    return { s: s, g: g, c: c, rega: rega, fac: fac };
+  }
+
+  function onlyDaycareMsg(g) {
+    if (g !== 'T') return '';
+    return '인지지원등급은 <b>주·야간보호</b>만 계산됩니다. 위 2번에서 주·야간보호 종류와 주 일수를 넣어 보세요.';
+  }
+
+  function renderTables(g, c, s, rega) {
+    // 1) 자격별 — 차이는 항상 '일반' 기준, 재가·시설 모두 '월 납부액'(급여 본인부담＋비급여)
+    const normalMonthly = calcRega(g, COPAY.normal, s).monthly;
+    let html = '';
+    ['normal', 'r40', 'r60', 'free'].forEach(function (k) {
+      const cc = COPAY[k];
+      const r = calcRega(g, cc, s);
+      const f = calcFac(g, cc, s);
+      let deltaTxt = '—';
+      if (k !== 'normal') {
+        const saved = normalMonthly - r.monthly;
+        deltaTxt = saved > 0 ? '-' + won(saved) : (saved < 0 ? '+' + won(-saved) : '0원');
+      }
+      html += '<tr' + (k === state.copay ? ' class="me"' : '') + '>' +
+        '<td>' + (k === state.copay ? '▶ ' : '') + cc.label + ' <span style="color:#9a95ad">(재가 ' + Math.round(cc.rega * 100) + '% · 시설 ' + Math.round(cc.fac * 100) + '%)</span></td>' +
+        '<td>' + won(r.monthly) + '</td>' +
+        '<td>' + (f.available ? won(f.monthly) : '—') + '</td>' +
+        '<td>' + deltaTxt + '</td></tr>';
+    });
+    $('tblCopay').innerHTML = html;
+
+    // 2) 시설 유형별
+    let fh = '';
+    if (g === 'T') {
+      fh = '<tr><td colspan="5" class="mut">인지지원등급은 시설급여(요양원·공동생활가정) 대상이 아닙니다. 주·야간보호와 가족휴가제를 이용하세요.</td></tr>';
+    } else {
+      Object.keys(FAC_NAME).forEach(function (k) {
+        const perDay = FAC[k][g];
+        if (!perDay) {
+          fh += '<tr><td>' + FAC_NAME[k] + '</td><td class="mut">—</td><td class="mut">—</td><td class="mut">—</td><td class="mut">1등급은 이용 대상 아님</td></tr>';
+          return;
+        }
+        const total = perDay * s.facDays;
+        const self = floor10(total * c.fac);
+        fh += '<tr' + (k === s.facType ? ' class="me"' : '') + '>' +
+          '<td>' + (k === s.facType ? '▶ ' : '') + FAC_NAME[k] + '</td>' +
+          '<td>' + won(perDay) + '</td><td>' + won(total) + '</td><td>' + won(self) + '</td><td>' + won(self + s.facExtra) + '</td></tr>';
+      });
+    }
+    $('tblFac').innerHTML = fh;
+
+    // 3) 한도로 몇 번/며칠 — 기본 한도 기준
+    let vh = '';
+    if (g === 'T') {
+      $('tableTitle').textContent = '월 한도액으로 주·야간보호 며칠까지';
+      $('tableDesc').innerHTML = '인지지원등급은 주·야간보호로 한도를 씁니다. <b>기본</b> 한도(676,320원)를 그 시간대에만 쓴다면 한 달에 며칠인지입니다.';
+      ['b2', 'b3', 'b4', 'b5'].forEach(function (b) {
+        const unit = DAY[b].T;
+        const n = Math.floor(rega.limitBase / unit);
+        vh += '<tr><td>주·야간보호 ' + BAND_NAME[b] + '</td><td>' + won(unit) + '</td><td>' + n + '일</td><td>' + won(floor10(n * unit * c.rega)) + '</td></tr>';
+      });
+    } else {
+      $('tableTitle').textContent = '월 한도액으로 방문요양 몇 번까지';
+      $('tableDesc').innerHTML = '재가급여 <b>기본</b> 한도를 방문요양에만 쓴다면 한 달에 몇 번 올 수 있는지입니다(하루 1회 기준, 60~180분은 방문간격 2시간 이상이면 하루 3회까지 가능). 한도를 넘긴 금액은 감경 없이 전액 본인부담입니다.';
+      const rows = g === '5' ? [120] : [60, 120, 180, 240];
+      rows.forEach(function (m) {
+        const unit = VISIT[m];
+        const n = Math.min(31, visitMonthlyCap(g, m), Math.floor(rega.limitBase / unit));
+        const self = floor10(n * unit * c.rega);
+        const tail = (m === 210 || m === 240) ? ' <span style="color:#9a95ad">(1·2등급 하루 1회 / 3·4등급 월 4일)</span>' : '';
+        vh += '<tr><td>' + m + '분' + tail + '</td><td>' + won(unit) + '</td><td>' + n + '회</td><td>' + won(self) + '</td></tr>';
+      });
+    }
+    $('tblVisits').innerHTML = vh;
+  }
+
+  /* ─────────── copy ─────────── */
+  function copyText() {
+    const r = compute();
+    const g = r.g, c = r.c, rega = r.rega, fac = r.fac, s = r.s;
+    const lines = [];
+    lines.push('[요양갈림길] ' + GRADE_NAME[g] + ' · ' + c.label + ' 한 달 예상');
+    if (rega.items.length) {
+      lines.push('· 집에서: 급여비용 ' + won(rega.total) + ' → 본인부담 ' + won(rega.self) +
+        (rega.extra > 0 ? ' + 비급여 ' + won(rega.extra) : '') + ' = 월 ' + won(rega.monthly));
+      rega.items.forEach(function (it) { lines.push('   - ' + it.label + ' ' + won(it.sum)); });
+      lines.push('   - 월 한도 ' + won(rega.limit) + (rega.exceeded > 0 ? ' / 초과 ' + won(rega.exceeded) : ' / 남은 한도 ' + won(rega.remaining)));
+    } else {
+      lines.push('· 집에서: 아직 이용 계획 없음' + (g === 'T' ? ' (인지지원등급은 주·야간보호만 이용)' : ''));
+    }
+    if (fac.available) {
+      lines.push('· 요양원(' + FAC_NAME[s.facType] + ', ' + fac.days + '일): 급여 ' + won(fac.total) + ' → 본인부담 ' + won(fac.self) +
+        (fac.extra > 0 ? ' + 비급여 ' + won(fac.extra) : '') + ' = 월 ' + won(fac.monthly));
+      if (rega.monthly > 0) {
+        const diff = fac.monthly - rega.monthly;
+        lines.push('· 차이: 요양원이 월 ' + won(Math.abs(diff)) + (diff >= 0 ? ' 더' : ' 적게') + ' (1년 ' + won(Math.abs(diff) * 12) + ')');
+      }
+    } else {
+      lines.push('· 요양원: ' + (fac.reason || '해당 없음'));
+    }
+    lines.push('2026년 시행 장기요양 수가 고시 기준 예상치 · 실제 금액은 공단 급여확인서·기관 청구서 기준');
+    lines.push('https://stay.pickteller.com/');
+    return lines.join('\n');
+  }
+
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove('on'); }, 2400);
+  }
+
+  function doCopy() {
+    const text = copyText();
+    const done = function () { toast('결과를 복사했습니다. 카톡에 붙여 넣으세요.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('복사가 막혀 있습니다. 인쇄로 저장해 주세요.'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ─────────── presets ─────────── */
+  const PRESETS = {
+    light: { vMin: '90', vWeek: 2, dcType: 'none', dcWeek: 0, dcBand: 'b4', bathType: 'none', bathMonth: 0 },
+    base: { vMin: '180', vWeek: 5, dcType: 'none', dcWeek: 0, dcBand: 'b4', bathType: 'none', bathMonth: 0 },
+    full: { vMin: '120', vWeek: 2, dcType: 'normal', dcWeek: 5, dcBand: 'b4', bathType: 'vehIn', bathMonth: 1 }
+  };
+  const PRESETS_T = {
+    light: { vMin: '0', vWeek: 0, dcType: 'normal', dcWeek: 2, dcBand: 'b2', bathType: 'none', bathMonth: 0 },
+    base: { vMin: '0', vWeek: 0, dcType: 'normal', dcWeek: 2, dcBand: 'b4', bathType: 'none', bathMonth: 0 },
+    full: { vMin: '0', vWeek: 0, dcType: 'dementia', dcWeek: 2, dcBand: 'b4', bathType: 'none', bathMonth: 0 }
+  };
+  const PRESET_LABEL = {
+    N: { light: '가볍게 · 주2회 1시간 30분', base: '기본 · 주5회 3시간', full: '든든 · 주야간보호 + 방문요양' },
+    T: { light: '가볍게 · 주야간 3~6시간 주2일', base: '기본 · 주야간 8~10시간 주2일', full: '든든 · 치매전담실 8~10시간 주2일' }
+  };
+
+  function applyPreset(key) {
+    const p = (state.grade === 'T' ? PRESETS_T : PRESETS)[key];
+    if (!p) return;
+    $('vMin').value = p.vMin;
+    $('vWeek').value = p.vWeek;
+    $('dcType').value = p.dcType;
+    $('dcWeek').value = p.dcWeek;
+    $('dcBand').value = p.dcBand;
+    $('bathType').value = p.bathType;
+    $('bathMonth').value = p.bathMonth;
+    document.querySelectorAll('#presetRow .preset').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.preset === key));
+    });
+    compute();
+  }
+
+  // 등급에 따라 프리셋 라벨 교체 + 인지지원등급 방문요양 입력 잠금
+  function syncGradeUI() {
+    const isT = state.grade === 'T';
+    ['vMin', 'vWeek', 'bathType', 'bathMonth', 'nurseType', 'nurseMonth'].forEach(function (id) {
+      const el = $(id);
+      if (el) el.disabled = isT;
+    });
+    ['rowVisit', 'rowBath', 'rowNurse'].forEach(function (id) {
+      const el = $(id);
+      if (el) el.classList.toggle('row-off', isT);
+    });
+    $('tGuard').classList.toggle('hidden', !isT);
+    const labels = isT ? PRESET_LABEL.T : PRESET_LABEL.N;
+    document.querySelectorAll('#presetRow .preset').forEach(function (b) {
+      const t = labels[b.dataset.preset];
+      if (t) b.textContent = t;
+    });
+    // 가족요양: 60분 이상 제공이 전제(제23조④) → 30분 옵션 잠금
+    const fam = !!($('famCare') && $('famCare').checked);
+    const vSel = $('vMin');
+    Array.prototype.forEach.call(vSel.options, function (o) {
+      if (o.value === '30') o.disabled = fam;
+    });
+    if (fam && vSel.value === '30') vSel.value = '60';
+
+    // 1등급은 주·야간보호 치매전담실 대상이 아님
+    const dcType = $('dcType');
+    Array.prototype.forEach.call(dcType.options, function (o) {
+      if (o.value === 'dementia') o.disabled = (state.grade === '1');
+    });
+    if (state.grade === '1' && dcType.value === 'dementia') dcType.value = 'normal';
+    // 5등급은 인지활동형(1회 120~180분)만
+    const vMin = $('vMin');
+    Array.prototype.forEach.call(vMin.options, function (o) {
+      const v = Number(o.value);
+      if (state.grade === '5') o.disabled = (v > 0 && v !== 120);
+      else o.disabled = false;
+    });
+    if (state.grade === '5') {
+      const v = Number(vMin.value);
+      if (v > 0 && v !== 120) vMin.value = '120';
+    }
+    // 월 직접 입력 모드
+    const mm = !!($('monthMode') && $('monthMode').checked);
+    if ($('vWeekUnit')) $('vWeekUnit').textContent = mm ? '회/월' : '회/주';
+    if ($('dcWeekUnit')) $('dcWeekUnit').textContent = mm ? '일/월' : '일/주';
+    if ($('vWeek')) $('vWeek').max = mm ? '31' : '7';
+    if ($('dcWeek')) $('dcWeek').max = mm ? '30' : '7';
+  }
+
+  function markPresetDirty() {
+    document.querySelectorAll('#presetRow .preset').forEach(function (b) {
+      b.setAttribute('aria-pressed', 'false');
+    });
+  }
+
+  /* ─────────── wire up ─────────── */
+  function bind() {
+    document.querySelectorAll('#gradeRow .chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.grade = btn.dataset.grade;
+        document.querySelectorAll('#gradeRow .chip').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        syncGradeUI();
+        compute();
+      });
+    });
+
+    document.querySelectorAll('#copayRow .chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.copay = btn.dataset.copay;
+        document.querySelectorAll('#copayRow .chip').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        compute();
+      });
+    });
+
+    document.querySelectorAll('#presetRow .preset').forEach(function (btn) {
+      btn.addEventListener('click', function () { applyPreset(btn.dataset.preset); });
+    });
+
+    if ($('monthMode')) {
+      $('monthMode').addEventListener('change', function () { syncGradeUI(); compute(); });
+    }
+    if ($('famCare')) {
+      $('famCare').addEventListener('change', function () { syncGradeUI(); });
+    }
+
+    ['vMin', 'vWeek', 'dcType', 'dcWeek', 'dcBand', 'bathType', 'bathMonth', 'nurseType', 'nurseMonth', 'famCare'].forEach(function (id) {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function () { markPresetDirty(); compute(); });
+      el.addEventListener('change', function () { markPresetDirty(); compute(); });
+    });
+
+    ['facType', 'facDays', 'facExtra', 'regaExtra'].forEach(function (id) {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener('input', compute);
+      el.addEventListener('change', compute);
+    });
+
+    ['vWeek', 'dcWeek', 'bathMonth', 'nurseMonth', 'facDays', 'facExtra', 'regaExtra'].forEach(function (id) {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener('blur', function () {
+        const min = Number(el.min || 0), max = Number(el.max || 999);
+        let v = Math.round(num(el.value));
+        if (!Number.isFinite(v)) v = min;
+        el.value = clamp(v, min, max);
+        compute();
+      });
+    });
+
+    $('btnCalc').addEventListener('click', function () { compute(); toast('다시 계산했습니다.'); });
+    $('btnReset').addEventListener('click', function () {
+      state.grade = '3'; state.copay = 'normal';
+      document.querySelectorAll('#gradeRow .chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.grade === '3')); });
+      document.querySelectorAll('#copayRow .chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.copay === 'normal')); });
+      $('nurseType').value = 'none'; $('nurseMonth').value = 0;
+      $('facType').value = 'f1'; $('facDays').value = 30; $('facExtra').value = 0;
+      $('regaExtra').value = 0;
+      if ($('famCare')) $('famCare').checked = false;
+      syncGradeUI();
+      applyPreset('base');
+      toast('처음 값으로 돌렸습니다.');
+    });
+
+    $('btnCopy').addEventListener('click', doCopy);
+    $('btnPrint').addEventListener('click', function () { window.print(); });
+    $('btnPrint2').addEventListener('click', function () { window.print(); });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    bind();
+    syncGradeUI();
+    compute();
+  });
+
+  // 검증용 (브라우저 밖에서 계산 대조)
+  window.__fork = {
+    calcRega: calcRega, calcFac: calcFac, compute: compute,
+    data: { LIMIT: LIMIT, VISIT: VISIT, BATH: BATH, NURSE: NURSE, DAY: DAY, DEM: DEM, FAC: FAC, COPAY: COPAY }
+  };
+})();
+
+</script>
+</body>
+</html>
